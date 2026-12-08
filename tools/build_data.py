@@ -7,12 +7,12 @@ SRC = R + 'sources/PXG_FW27_order_list.xlsx'
 
 # ---- 對照表 ----
 DROP = {  # 原表 Concept → (分頁, 系列, Drop)
- 'FW27 1st drop: Pre-Fall (Mesh Mix)': ('D1 PRE-FALL', 'Pre-Fall（Mesh Mix）', 'Drop 1'),
- 'FW27 2st drop: Black Denim (Denim Texture)': ('D2 BLACK DENIM', 'Black Denim（Denim Texture）', 'Drop 2'),
- 'FW27 3st drop: Black Denim (Layered)': ('D3 BLACK DENIM LAYERED', 'Black Denim（Layered）', 'Drop 3'),
- 'FW27 5st drop: Cymatics Precision (Fall Active)': ('D5 FALL ACTIVE', 'Cymatics Precision（Fall Active）', 'Drop 5'),
- 'FW27 6st drop: Cymatics Precision (Early Winter)': ('D6 EARLY WINTER', 'Cymatics Precision（Early Winter）', 'Drop 6'),
- 'FW27 7st drop: Cymatics Precision (Winter Core)': ('D7 WINTER CORE', 'Cymatics Precision（Winter Core）', 'Drop 7'),
+ 'FW27 1st drop: Pre-Fall (Mesh Mix)': ('2027.8.2 PRE-FALL', 'Pre-Fall（Mesh Mix）', 'Drop 1'),
+ 'FW27 2st drop: Black Denim (Denim Texture)': ('2027.8.16 BLACK DENIM', 'Black Denim（Denim Texture）', 'Drop 2'),
+ 'FW27 3st drop: Black Denim (Layered)': ('2027.9.13 DENIM LAYERED', 'Black Denim（Layered）', 'Drop 3'),
+ 'FW27 5st drop: Cymatics Precision (Fall Active)': ('2027.10.11 FALL ACTIVE', 'Cymatics Precision（Fall Active）', 'Drop 5'),
+ 'FW27 6st drop: Cymatics Precision (Early Winter)': ('2027.11.15 EARLY WINTER', 'Cymatics Precision（Early Winter）', 'Drop 6'),
+ 'FW27 7st drop: Cymatics Precision (Winter Core)': ('2027.12.13 WINTER CORE', 'Cymatics Precision（Winter Core）', 'Drop 7'),
 }
 ZH = {
  'SEERSUCKER WINDBREAKER JK':'泡泡紗防風外套','PRINT CRINKLE ANORAK JK':'印花皺褶套頭外套','GENO MA-1 JK':'GENO MA-1 飛行外套',
@@ -131,7 +131,7 @@ def main():
         sheet, theme, drop = DROP[v('AO')]
         run, part, sizes = RUN[ct]
         if sku in seen:
-            prev = seen[sku]; prev['note'] = (prev.get('note','') + f'\n原廠訂單表在 {drop} 也列了這個品號（同款同色），只列一次').strip()
+            prev = seen[sku]; prev['note'] = (prev.get('note','') + f'\n原廠訂單表在 {v("AK").year}/{v("AK").month}/{v("AK").day} 上市那一波也列了這個品號（同款同色），只列一次').strip()
             issues.append(f'重複品號：{sku} 在 {prev["drop"]} 與 {drop} 各列一次，網站只列 {prev["drop"]}')
             continue
         avc = v('AV'); cat = CAT[avc]
@@ -178,10 +178,10 @@ def main():
                 THUMB[h] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
         else: issues.append(f'沒有款式圖：{sku}')
         no[sheet] += 1
-        it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{drop}｜{theme}', 'drop': drop,
+        it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{launch.year}/{launch.month}/{launch.day} 上市｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
               'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': ov, 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
-              'launch': f'{launch.month}/{launch.day}', 'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
+              'launch': f'{launch.year}/{launch.month}/{launch.day}', 'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)
     # 排序：分頁（Drop）→ 性別 → 大類 → 原表順序

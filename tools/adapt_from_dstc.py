@@ -51,12 +51,12 @@ rep('。web=true 時不出現任何韓幣字樣', '', 1)
 
 # --- 資料檔 ---
 rep('<script src="ref.js?v=20261119u"></script>\n', '', 1)
-rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208c', 1, regex=True)
-rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208c', 1, regex=True)
-rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208c', 1, regex=True)
-rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208c', 1, regex=True)
-rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208c', 1, regex=True)
-rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208c', 1, regex=True)
+rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208d', 1, regex=True)
+rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208d', 1, regex=True)
+rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208d', 1, regex=True)
+rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208d', 1, regex=True)
+rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208d', 1, regex=True)
+rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208d', 1, regex=True)
 rep('window.DSTC_', 'window.PXG_'); rep('DSTC_REF.s', 'PXG_REF.s'); rep('window.DST_STORY', 'window.PXG_STORY')
 rep('// 實體圖（rp.js）：DSTC_RPI', '// 實體圖（rp.js）：PXG_RPI', 1)
 rep('// 同款借圖（rp.js DSTC_RPB）', '// 同款借圖（rp.js PXG_RPB）', 1)
@@ -72,23 +72,23 @@ s = s[:i] + r'''function dataNotes(web){
     nRP?`商品實體圖：${nRP} 款色已有實體圖，其餘款色以款式圖為主`:'商品實體圖待更新：目前以原廠款式圖為主',
     `款式圖：原廠訂單表附圖；同款多色並排的圖已依顏色裁成單色（${nPC} 款色），原表沒附這個顏色的就顯示同款圖`,
     '中文品名、商品特色、材質由艾盟仕依原廠英文資料整理',
-    '上市日為原廠全球上市日（Global Retail intro date：Drop 1 8/2、Drop 2 8/16、Drop 3 9/13、Drop 5 10/11、Drop 6 11/15、Drop 7 12/13）',
-    '到貨月份（ETA）為預估到台月份：Drop 1、2 ETA 9月，Drop 3 ETA 10月，Drop 5 ETA 11月，Drop 6 ETA 12月，Drop 7 ETA 1月，實際以出貨通知為準'];
-  if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個 Drop 重複列，網站只列一次（見該款備註）`);
+    '上市日期為原廠全球上市日（Global Retail intro date），本季分六波：2027/8/2、8/16、9/13、10/11、11/15、12/13',
+    '到貨月份（ETA）約在上市日期後一個月：8/2、8/16 上市 ETA 9月，9/13 上市 ETA 10月，10/11 上市 ETA 11月，11/15 上市 ETA 12月，12/13 上市 ETA 1月，實際以出貨通知為準'];
+  if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個上市波段重複列，網站只列一次（見該款備註）`);
   return L;
 }
 ''' + s[j:]
 
 # --- 分頁、大類 ---
 rep("const SHEETS = ['NEO-ARCHIVE','TRAINING','RUNNING','INSPIRED','SNOW','WOMENS SNOW','PREMIUM TECH ESSENTIAL','WOMENS','ACC 配件','FTW RUNNING','FTW MOVEWEAR'];",
-    "const SHEETS = ['D1 PRE-FALL','D2 BLACK DENIM','D3 BLACK DENIM LAYERED','D5 FALL ACTIVE','D6 EARLY WINTER','D7 WINTER CORE'];", 1)
+    "const SHEETS = ['2027.8.2 PRE-FALL','2027.8.16 BLACK DENIM','2027.9.13 DENIM LAYERED','2027.10.11 FALL ACTIVE','2027.11.15 EARLY WINTER','2027.12.13 WINTER CORE'];", 1)
 rep("const TAB_ORDER = ['RUNNING','INSPIRED','TRAINING','SNOW','WOMENS SNOW','PREMIUM TECH ESSENTIAL','WOMENS','ACC 配件','NEO-ARCHIVE','FTW RUNNING','FTW MOVEWEAR'];", "const TAB_ORDER = SHEETS.slice();", 1)
 rep("const MONTH_ORDER = ['5月','6月','7月','8月','9月','10月','11月','12月'];", "const MONTH_ORDER = ['ETA 9月','ETA 10月','ETA 11月','ETA 12月','ETA 1月'];", 1)
 rep("const CG_ORDER=['上身','下身','配件','鞋類'];", "const CG_ORDER=['上身','下身','配件'];", 1)
-rep("let S = {sheet:'TRAINING',", "let S = {sheet:'D1 PRE-FALL',", 1)
+rep("let S = {sheet:'TRAINING',", "let S = {sheet:'2027.8.2 PRE-FALL',", 1)
 
-# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；Drop＋原廠上市日標籤 ---
-rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.drop?`${it.drop}${it.launch?'・'+it.launch+' 上市':''}`:'';  // Drop＋原廠上市日（Marc 12/08 下午改回可以放）", 1)
+# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；上市日期標籤（不寫 Drop 幾） ---
+rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.launch?`上市 ${it.launch}`:'';  // 只寫上市日期，不寫 Drop 幾（Marc 12/08）", 1)
 rep("${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.eb?`<span class=\"tag eb\">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}</div>",
     "${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.key?'<span class=\"tag eb\">形象穿搭</span>':''}</div>", 1)
 rep("<div class=\"code\">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>",
@@ -108,17 +108,17 @@ rep(".replace((it.run==='U'?/(<label class=\"sz[^\"]*\"><span>M<small)/:/(?!)/),
 # --- Drop（系列）介紹：文字整理自原廠展示間 ZONE 說明頁；圖＝原廠 GTM 簡報形象穿搭娃娃圖 series/l1–l7（原檔，不用手機翻拍）---
 i = s.index('const SHEET_INTRO={'); j = s.index('const SXV=', i)
 s = s[:i] + r'''const SHEET_INTRO={
- 'D1 PRE-FALL':{t:'夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
- 'D2 BLACK DENIM':{t:'黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
- 'D3 BLACK DENIM LAYERED':{t:'延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
- 'D5 FALL ACTIVE':{t:'本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用 YKK AiryString® 無壓條拉鍊和特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
- 'D6 EARLY WINTER':{t:'給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
- 'D7 WINTER CORE':{t:'深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
+ '2027.8.2 PRE-FALL':{t:'夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
+ '2027.8.16 BLACK DENIM':{t:'黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
+ '2027.9.13 DENIM LAYERED':{t:'延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
+ '2027.10.11 FALL ACTIVE':{t:'本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用 YKK AiryString® 無壓條拉鍊和特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
+ '2027.11.15 EARLY WINTER':{t:'給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
+ '2027.12.13 WINTER CORE':{t:'深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
 };
-const THEME_KEY={'D5 FALL ACTIVE|ZEN-O':'GENO MA-1 飛行外套（男／女）','D5 FALL ACTIVE|RICON':'染色拼接防風毛衣（男）','D5 FALL ACTIVE|無壓條拉鍊':'無壓條皺褶防風外套（男）','D5 FALL ACTIVE|喀什米爾':'喀什米爾圓領毛衣（男）、喀什米爾套頭毛衣／針織外套／疊領毛衣（女）','D6 EARLY WINTER|喀什米爾':'防風針織外套（男）','D7 WINTER CORE|ZERO-G':'ZEROG 輕量羽絨背心、ZEROG 混材針織外套（男）','D7 WINTER CORE|RICON':'拼接針織混材長袖 POLO 衫（男）','D7 WINTER CORE|喀什米爾':'針織羽絨背心、防風半拉鍊套頭毛衣（男）、羽絨混材全拉鍊針織外套（女）'};
+const THEME_KEY={'2027.10.11 FALL ACTIVE|ZEN-O':'GENO MA-1 飛行外套（男／女）','2027.10.11 FALL ACTIVE|RICON':'染色拼接防風毛衣（男）','2027.10.11 FALL ACTIVE|無壓條拉鍊':'無壓條皺褶防風外套（男）','2027.10.11 FALL ACTIVE|喀什米爾':'喀什米爾圓領毛衣（男）、喀什米爾套頭毛衣／針織外套／疊領毛衣（女）','2027.11.15 EARLY WINTER|喀什米爾':'防風針織外套（男）','2027.12.13 WINTER CORE|ZERO-G':'ZEROG 輕量羽絨背心、ZEROG 混材針織外套（男）','2027.12.13 WINTER CORE|RICON':'拼接針織混材長袖 POLO 衫（男）','2027.12.13 WINTER CORE|喀什米爾':'針織羽絨背心、防風半拉鍊套頭毛衣（男）、羽絨混材全拉鍊針織外套（女）'};
 // 主題卡說明（原廠 FW27 GTM 簡報：FRANCHISE 命名系列、Cashmere Expansion、YKK AiryString）
 const THEME_BODY={'ZERO-G':'FRANCHISE 命名系列（男／女）：PXG 招牌輕量羽絨背心，每季升級的核心外套。','ZEN-O':'FRANCHISE 命名系列（男／女）：PXG 招牌 MA-1 飛行外套。','RICON':'FRANCHISE 命名系列（男）：招牌袖線設計（Sleeve line detail）。','喀什米爾':'本季喀什米爾擴充：招牌針織、細針距疊穿款、上下身成套，還有梭織前片＋針織後片的混材背心。','無壓條拉鍊':'YKK AiryString® 無壓條拉鍊（NO-TAPE）：拿掉拉鍊布帶，更輕、更柔軟好活動，外觀俐落。'};
-const SERIES_HERO={'D1 PRE-FALL':'l1','D2 BLACK DENIM':'l2','D3 BLACK DENIM LAYERED':'l2','D5 FALL ACTIVE':'l5','D6 EARLY WINTER':'l6','D7 WINTER CORE':'l7'};  // 原廠 FW27 GTM 簡報 Pinnacle 形象穿搭（娃娃圖原檔）
+const SERIES_HERO={'2027.8.2 PRE-FALL':'l1','2027.8.16 BLACK DENIM':'l2','2027.9.13 DENIM LAYERED':'l2','2027.10.11 FALL ACTIVE':'l5','2027.11.15 EARLY WINTER':'l6','2027.12.13 WINTER CORE':'l7'};  // 原廠 FW27 GTM 簡報 Pinnacle 形象穿搭（娃娃圖原檔）
 const SERIES_IMG={};
 ''' + s[j:]
 rep("const SXV='20261119a';", "const SXV='20261208b';", 1)
@@ -148,14 +148,19 @@ for a in ["notes?'這季目錄都是服裝，沒有配件和鞋。上衣是 T �
 a = "'這季目錄都是服裝，沒有配件和鞋。大類依品類：上衣是 T 恤和 POLO，外套含羽絨外套、輕量羽絨和 GORE-TEX 外套，背心含羽絨背心。款色是款號加顏色；"
 if a in s: rep(a, "'大類跟網頁一樣：上身、下身、配件（帽款、球袋、包款、襪子、耳罩、脖圍）。款色是款號加顏色；", 1)
 a = "系列取商品資料的系列欄，寫成「產品線｜主題」，例如 PREMIUM TECH ESSENTIAL｜TOUGH、SNOW｜CANON。訂貨窗口不另外拆開。沒有系列欄的款，改用主題。"
-if a in s: rep(a, "系列寫成「Drop｜主題」，例如 Drop 5｜Cymatics Precision（Fall Active）。")
+if a in s: rep(a, "系列寫成「上市日期｜主題」，例如 2027/10/11 上市｜Cymatics Precision（Fall Active）。")
 
 # --- 下單分析：大類用 cgOf（分頁是 Drop，不能拿來判斷服裝／配件）、系列＝Drop｜主題、台灣定價待定 ---
 rep("const anG=(typeof anGroup==='function')?anGroup:(sheet=>{", "const anG=it=>cgOf(it); const anG0=(sheet=>{", 1)
 rep("anG(it.sheet)", "anG(it)", 2); rep("anG(r.it.sheet)", "anG(r.it)", 1); rep("anG(x.it.sheet)", "anG(x.it)", 5)
 rep("金額都是台灣建議售價（零售）。", "台灣定價待定，金額欄先顯示 0。", 2)
 # --- 送到後台的明細「Drop」欄放 Drop（不是月份）---
-rep("out.push({k:it.id,sheet:it.sheet,mon:it.mon,", "out.push({k:it.id,sheet:it.sheet,mon:(it.drop||it.mon),", 1)
+rep("out.push({k:it.id,sheet:it.sheet,mon:it.mon,", "out.push({k:it.id,sheet:it.sheet,mon:(it.launch||it.mon),", 1)
+# --- Excel 訂單本：「Drop」欄改「上市日期」（Marc 12/08：訂單本跟系統都不寫 Drop 幾）---
+rep("'主題','Drop','品類'", "'主題','上市日期','品類'", 1)
+rep("'主題':16,'Drop':9,", "'主題':16,'上市日期':11,", 1)
+rep("it.theme||'',it.drop||'',it.cat||''", "it.theme||'',it.launch||'',it.cat||''", 1)
+rep("|主題|Drop|品類|", "|主題|Drop|上市日期|品類|", 1)
 # --- 傳單模式（還沒設收單網址）不顯示經銷商 Email 驗證列 ---
 rep("const box=$('#acct'); if(!AUTH||adminEditing()){ box.hidden=true; return; }", "const box=$('#acct'); if(!AUTH||adminEditing()||!String((window.SDR_CONFIG||{}).SUBMIT_URL||'').trim()){ box.hidden=true; return; }", 1)
 # --- 交單折數 ---

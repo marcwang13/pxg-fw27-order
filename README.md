@@ -8,7 +8,7 @@
 台灣定價待定，`data.js` 的 `price` 全是 0。網頁不顯示價格（卡片「台灣定價待定」），Excel「建議售價(NT$)」「零售金額(NT$)」欄空白。定價出來後：把 `price` 換成台幣，卡片 `.price` 改回顯示價格、打開 `#t-amt`，`dataNotes()` 拿掉第一條，`apps-script/Code.gs` 通知信合計補回金額。
 
 ## 分頁與篩選
-- 分頁＝原廠 Drop：D1 PRE-FALL、D2 BLACK DENIM、D3 BLACK DENIM LAYERED、D5 FALL ACTIVE、D6 EARLY WINTER、D7 WINTER CORE（原廠沒有 Drop 4）。
+- 分頁＝原廠 Drop：2027.8.2 PRE-FALL、2027.8.16 BLACK DENIM、2027.9.13 DENIM LAYERED、2027.10.11 FALL ACTIVE、2027.11.15 EARLY WINTER、2027.12.13 WINTER CORE（原廠沒有 Drop 4）。
 - 性別 → 大類（上身／下身／配件，`cgOf()`）→ 分頁。
 - 卡片只標 Drop，不放上市日期（Marc 12/08）。`mon`＝ETA 到台月份（原廠 Global Retail intro date＋1 個月：D1/D2 ETA 9月、D3 10月、D5 11月、D6 12月、D7 1月），只出現在下單分析「依月份／交期」和資料待更新說明，不放原廠日期。
 - `theme`＝簡報的命名系列／重點：ZERO-G、ZEN-O（GENO MA-1）、RICON（RECON 袖線款）、喀什米爾（Drop 5–7 服裝、喀什米爾成分的款）、無壓條拉鍊（YKK AiryString®）。系列介紹會出主題卡（同 DSTC），說明在 `index.html` 的 `THEME_BODY`、主打在 `THEME_KEY`。

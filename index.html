@@ -628,7 +628,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261208c"></script>
+<script src="config.js?v=20261208d"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -693,11 +693,11 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261208c"></script>
-<script src="imgs.js?v=20261208c"></script>
-<script src="pc.js?v=20261208c"></script>
-<script src="rp.js?v=20261208c"></script>
-<script src="story.js?v=20261208c"></script>
+<script src="data.js?v=20261208d"></script>
+<script src="imgs.js?v=20261208d"></script>
+<script src="pc.js?v=20261208d"></script>
+<script src="rp.js?v=20261208d"></script>
+<script src="story.js?v=20261208d"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -719,7 +719,7 @@ const BY = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 // 單色款式圖：有裁切框的款色，款式圖（卡片、放大、Excel）只顯示該色。it.photos 只放實體圖（配色照），沒有就顯示「實體圖待更新」
 const PC = window.PXG_PC || {};
 const big = h=>`big/${h}.jpg`;
-const whenOf=it=>it.drop?`${it.drop}${it.launch?'・'+it.launch+' 上市':''}`:'';  // Drop＋原廠上市日（Marc 12/08 下午改回可以放）
+const whenOf=it=>it.launch?`上市 ${it.launch}`:'';  // 只寫上市日期，不寫 Drop 幾（Marc 12/08）
 // 資料待更新說明：網頁頂端與 Excel 訂單本「總表」共用同一份清單（數字依目前資料即時計算）
 function dataNotes(web){
   const nRP=ITEMS.filter(i=>i.hasRP).length, nPC=ITEMS.filter(i=>PC[i.id]).length, nDup=ITEMS.filter(i=>/也列了這個品號/.test(i.note||'')).length;
@@ -729,9 +729,9 @@ function dataNotes(web){
     nRP?`商品實體圖：${nRP} 款色已有實體圖，其餘款色以款式圖為主`:'商品實體圖待更新：目前以原廠款式圖為主',
     `款式圖：原廠訂單表附圖；同款多色並排的圖已依顏色裁成單色（${nPC} 款色），原表沒附這個顏色的就顯示同款圖`,
     '中文品名、商品特色、材質由艾盟仕依原廠英文資料整理',
-    '上市日為原廠全球上市日（Global Retail intro date：Drop 1 8/2、Drop 2 8/16、Drop 3 9/13、Drop 5 10/11、Drop 6 11/15、Drop 7 12/13）',
-    '到貨月份（ETA）為預估到台月份：Drop 1、2 ETA 9月，Drop 3 ETA 10月，Drop 5 ETA 11月，Drop 6 ETA 12月，Drop 7 ETA 1月，實際以出貨通知為準'];
-  if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個 Drop 重複列，網站只列一次（見該款備註）`);
+    '上市日期為原廠全球上市日（Global Retail intro date），本季分六波：2027/8/2、8/16、9/13、10/11、11/15、12/13',
+    '到貨月份（ETA）約在上市日期後一個月：8/2、8/16 上市 ETA 9月，9/13 上市 ETA 10月，10/11 上市 ETA 11月，11/15 上市 ETA 12月，12/13 上市 ETA 1月，實際以出貨通知為準'];
+  if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個上市波段重複列，網站只列一次（見該款備註）`);
   return L;
 }
 const PCC=new Map();
@@ -742,7 +742,7 @@ function applyPC(root){ (root||document).querySelectorAll('img[data-pc]:not([dat
 { const mo=new MutationObserver(()=>{ applyPC(document.getElementById('list')); applyPC(document.getElementById('overlay')); }); const go=()=>['list','overlay'].forEach(id=>{ const el=document.getElementById(id); if(el){ mo.observe(el,{childList:true,subtree:true}); applyPC(el); } }); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); }
 async function loadImgData(h){ try{ const r=await fetch(big(h)); if(r.ok){ const buf=await r.arrayBuffer(); const b=new Uint8Array(buf); let s=''; const n=0x8000; for(let i=0;i<b.length;i+=n) s+=String.fromCharCode(...b.subarray(i,i+n)); return 'data:image/jpeg;base64,'+btoa(s);} }catch(e){} return IMG[h]||null; }
 async function pcImg(it,h){ const d=await loadImgData(h); if(!d) return null; if(h===it.doll&&PC[it.id]){ const u=await pcCrop(d,PC[it.id]); if(u) return {k:h+'|'+it.id,d:u.split(',')[1]?u:d}; } return {k:h,d}; }
-const SHEETS = ['D1 PRE-FALL','D2 BLACK DENIM','D3 BLACK DENIM LAYERED','D5 FALL ACTIVE','D6 EARLY WINTER','D7 WINTER CORE'];
+const SHEETS = ['2027.8.2 PRE-FALL','2027.8.16 BLACK DENIM','2027.9.13 DENIM LAYERED','2027.10.11 FALL ACTIVE','2027.11.15 EARLY WINTER','2027.12.13 WINTER CORE'];
 // 網頁分頁顯示順序（只影響畫面；Excel 訂單本與交單彙整仍用 SHEETS）
 const TAB_ORDER = SHEETS.slice();
 const MONTH_ORDER = ['ETA 9月','ETA 10月','ETA 11月','ETA 12月','ETA 1月'];
@@ -754,7 +754,7 @@ const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 
 // ---------- state ----------
 const DRAFT_KEY='pxg-fw27-draft-v1';
-let S = {sheet:'D1 PRE-FALL', months:new Set(), cgs:new Set(), gens:new Set(), q:'', only:false, qty:{}, dealer:{store:'',contact:'',phone:'',email:'',note:''}, editing:null, admin:null, open:new Set(), pic:{}, chain:false, br:[], bq:{}, cur:null};
+let S = {sheet:'2027.8.2 PRE-FALL', months:new Set(), cgs:new Set(), gens:new Set(), q:'', only:false, qty:{}, dealer:{store:'',contact:'',phone:'',email:'',note:''}, editing:null, admin:null, open:new Set(), pic:{}, chain:false, br:[], bq:{}, cur:null};
 try{ const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null'); if(d){ S.qty=d.qty||{}; S.dealer=Object.assign(S.dealer,d.dealer||{}); S.editing=d.editing||null; S.admin=d.admin||null; if(d.chain&&Array.isArray(d.br)&&d.br.length){ S.chain=true; S.br=d.br; S.bq=d.bq||{}; S.cur=S.br.some(b=>b.id===d.cur)?d.cur:S.br[0].id; } } }catch(e){}
 let saveT=null;
 function adminEditing(){ return !!(S.admin&&S.editing&&S.admin.oid===S.editing&&window.SDR_ADMIN?.on); }
@@ -952,17 +952,17 @@ function filtered(){
   });
 }
 const SHEET_INTRO={
- 'D1 PRE-FALL':{t:'夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
- 'D2 BLACK DENIM':{t:'黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
- 'D3 BLACK DENIM LAYERED':{t:'延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
- 'D5 FALL ACTIVE':{t:'本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用 YKK AiryString® 無壓條拉鍊和特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
- 'D6 EARLY WINTER':{t:'給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
- 'D7 WINTER CORE':{t:'深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
+ '2027.8.2 PRE-FALL':{t:'夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
+ '2027.8.16 BLACK DENIM':{t:'黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
+ '2027.9.13 DENIM LAYERED':{t:'延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
+ '2027.10.11 FALL ACTIVE':{t:'本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用 YKK AiryString® 無壓條拉鍊和特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
+ '2027.11.15 EARLY WINTER':{t:'給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
+ '2027.12.13 WINTER CORE':{t:'深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
 };
-const THEME_KEY={'D5 FALL ACTIVE|ZEN-O':'GENO MA-1 飛行外套（男／女）','D5 FALL ACTIVE|RICON':'染色拼接防風毛衣（男）','D5 FALL ACTIVE|無壓條拉鍊':'無壓條皺褶防風外套（男）','D5 FALL ACTIVE|喀什米爾':'喀什米爾圓領毛衣（男）、喀什米爾套頭毛衣／針織外套／疊領毛衣（女）','D6 EARLY WINTER|喀什米爾':'防風針織外套（男）','D7 WINTER CORE|ZERO-G':'ZEROG 輕量羽絨背心、ZEROG 混材針織外套（男）','D7 WINTER CORE|RICON':'拼接針織混材長袖 POLO 衫（男）','D7 WINTER CORE|喀什米爾':'針織羽絨背心、防風半拉鍊套頭毛衣（男）、羽絨混材全拉鍊針織外套（女）'};
+const THEME_KEY={'2027.10.11 FALL ACTIVE|ZEN-O':'GENO MA-1 飛行外套（男／女）','2027.10.11 FALL ACTIVE|RICON':'染色拼接防風毛衣（男）','2027.10.11 FALL ACTIVE|無壓條拉鍊':'無壓條皺褶防風外套（男）','2027.10.11 FALL ACTIVE|喀什米爾':'喀什米爾圓領毛衣（男）、喀什米爾套頭毛衣／針織外套／疊領毛衣（女）','2027.11.15 EARLY WINTER|喀什米爾':'防風針織外套（男）','2027.12.13 WINTER CORE|ZERO-G':'ZEROG 輕量羽絨背心、ZEROG 混材針織外套（男）','2027.12.13 WINTER CORE|RICON':'拼接針織混材長袖 POLO 衫（男）','2027.12.13 WINTER CORE|喀什米爾':'針織羽絨背心、防風半拉鍊套頭毛衣（男）、羽絨混材全拉鍊針織外套（女）'};
 // 主題卡說明（原廠 FW27 GTM 簡報：FRANCHISE 命名系列、Cashmere Expansion、YKK AiryString）
 const THEME_BODY={'ZERO-G':'FRANCHISE 命名系列（男／女）：PXG 招牌輕量羽絨背心，每季升級的核心外套。','ZEN-O':'FRANCHISE 命名系列（男／女）：PXG 招牌 MA-1 飛行外套。','RICON':'FRANCHISE 命名系列（男）：招牌袖線設計（Sleeve line detail）。','喀什米爾':'本季喀什米爾擴充：招牌針織、細針距疊穿款、上下身成套，還有梭織前片＋針織後片的混材背心。','無壓條拉鍊':'YKK AiryString® 無壓條拉鍊（NO-TAPE）：拿掉拉鍊布帶，更輕、更柔軟好活動，外觀俐落。'};
-const SERIES_HERO={'D1 PRE-FALL':'l1','D2 BLACK DENIM':'l2','D3 BLACK DENIM LAYERED':'l2','D5 FALL ACTIVE':'l5','D6 EARLY WINTER':'l6','D7 WINTER CORE':'l7'};  // 原廠 FW27 GTM 簡報 Pinnacle 形象穿搭（娃娃圖原檔）
+const SERIES_HERO={'2027.8.2 PRE-FALL':'l1','2027.8.16 BLACK DENIM':'l2','2027.9.13 DENIM LAYERED':'l2','2027.10.11 FALL ACTIVE':'l5','2027.11.15 EARLY WINTER':'l6','2027.12.13 WINTER CORE':'l7'};  // 原廠 FW27 GTM 簡報 Pinnacle 形象穿搭（娃娃圖原檔）
 const SERIES_IMG={};
 const SXV='20261208b';
 const sxName=n=>'series/'+n+'.jpg?v='+SXV;
@@ -1093,7 +1093,7 @@ $('#b-clear').addEventListener('click',()=>{
 });
 
 // ---------- lines / CSV ----------
-function lines(qty){ const out=[]; for(const it of ITEMS){ const m=qty[it.id]; if(!m) continue; for(const sz of it.sizes){ const q=m[sz]; if(q>0) out.push({k:it.id,sheet:it.sheet,mon:(it.drop||it.mon),style:it.style||'',sku:it.sku||'',en:it.en,zh:it.zh||'',color:it.color,size:sz,qty:q,price:it.price||0}); } } return out; }
+function lines(qty){ const out=[]; for(const it of ITEMS){ const m=qty[it.id]; if(!m) continue; for(const sz of it.sizes){ const q=m[sz]; if(q>0) out.push({k:it.id,sheet:it.sheet,mon:(it.launch||it.mon),style:it.style||'',sku:it.sku||'',en:it.en,zh:it.zh||'',color:it.color,size:sz,qty:q,price:it.price||0}); } } return out; }
 const CSV_HEAD=['經銷商','聯絡人','訂單編號','送出時間','分頁','款號','色碼 SKU','英文品名','中文品名','顏色','尺寸','數量','建議售價(NT$)','零售金額(NT$)'];
 function csvRows(o){ return (o.lines||[]).map(l=>[o.store,o.contact,o.oid,fmtTime(o.submittedAt),l.sheet,l.style,l.sku,l.en,l.zh,l.color,l.size,l.qty,l.price,l.qty*l.price]); }
 function toCSV(rows){ return '﻿'+rows.map(r=>r.map(v=>{ v=String(v??''); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(',')).join('\r\n'); }
@@ -1454,7 +1454,7 @@ function anTables(a,notes){
   if(!a.tot.qty) return '';
   return anTable('依大類','大類',anGroupRows(a),a.tot,notes?'大類跟網頁一樣：上身、下身、配件（帽款、球袋、包款、襪子、耳罩、脖圍）。':'')
     +anTable('依分頁','分頁',anSheetRows(a),a.tot,'')
-    +anTable('依系列','系列',anSeriesRows(a),a.tot,notes?'系列寫成「Drop｜主題」，例如 Drop 5｜Cymatics Precision（Fall Active）。對不到商品的明細標成「找不到商品」。':'');
+    +anTable('依系列','系列',anSeriesRows(a),a.tot,notes?'系列寫成「上市日期｜主題」，例如 2027/10/11 上市｜Cymatics Precision（Fall Active）。對不到商品的明細標成「找不到商品」。':'');
 }
 function storeName(o){ return String(o.store||'').trim()||'未填店名'; }
 let anScope='all';
@@ -1576,7 +1576,7 @@ async function prefetchXlImgs(its,onProg){ const jobs=[]; for(const it of its) f
 const xlProg=p=>document.querySelectorAll('#x-export:disabled,#b-xls:disabled,#b-submit:disabled').forEach(b=>{ b.textContent='產生中… '+p+'%'; });
 const imgDims=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r([im.naturalWidth,im.naturalHeight]); im.onerror=()=>r([1,1]); im.src=src; });
 const colL=n=>{ let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
-const FIXED=['KEY','No.','款式圖','實體圖','主題','Drop','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','Icon','布料','系列／尺寸','商品概述','商品細節','材質與科技','備註','建議售價(NT$)'];
+const FIXED=['KEY','No.','款式圖','實體圖','主題','上市日期','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','Icon','布料','系列／尺寸','商品概述','商品細節','材質與科技','備註','建議售價(NT$)'];
 async function buildBook(qty, meta){
   const EJ=await loadExcelJS();
   const wb=new EJ.Workbook(); wb.creator='PXG FW27'; wb.created=new Date();
@@ -1598,7 +1598,7 @@ async function buildBook(qty, meta){
     ws.getCell('B1').value=`PXG FW27 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
     ws.getCell('B2').value='黃色格填訂購數量，灰色為無此尺寸。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。｜台灣定價待定、實體圖待更新等「資料待更新說明」見「總表」G 欄。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
-    const widths={'KEY':10,'No.':5,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'Drop':9,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10};
+    const widths={'KEY':10,'No.':5,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'上市日期':11,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10};
     head.forEach((h,k)=>{ ws.getColumn(k+1).width = widths[h] || (k+1===cTot?9:k+1===cAmt?13:6.5); });
     ws.getColumn(1).hidden=true; ws.getColumn(cGrp).hidden=true; ws.getColumn(cSer).hidden=true; ws.getColumn(cSzN).hidden=true;
     const hGrp=hr.getCell(cGrp), hSer=hr.getCell(cSer), hSz=hr.getCell(cSzN);
@@ -1608,7 +1608,7 @@ async function buildBook(qty, meta){
     for(const it of its){
       const row=ws.getRow(r); const q=qty[it.id]||{};
       pos[it.id]={sh,row:r,cols:Object.fromEntries(sizes.map((z,j)=>[z,colL(cS0+j)]).filter(([z])=>it.sizes.includes(z)))};
-      const vals=[it.id,it.no||'',null,null,it.theme||'',it.drop||'',it.cat||'',it.gen||'',it.style||'',it.zh||'',it.en,it.color,it.cc||'',it.sku||'',it.icon||'',it.fab||'',it.series||'',it.ov||'',it.dt||'',it.tech||'',[it.note,it.rpBorrow?'【同款實體圖】'+it.rpBorrow:'',it.rpNote?'【實體圖】'+it.rpNote:''].filter(Boolean).join('\n'),it.price||null];
+      const vals=[it.id,it.no||'',null,null,it.theme||'',it.launch||'',it.cat||'',it.gen||'',it.style||'',it.zh||'',it.en,it.color,it.cc||'',it.sku||'',it.icon||'',it.fab||'',it.series||'',it.ov||'',it.dt||'',it.tech||'',[it.note,it.rpBorrow?'【同款實體圖】'+it.rpBorrow:'',it.rpNote?'【實體圖】'+it.rpNote:''].filter(Boolean).join('\n'),it.price||null];
       vals.forEach((v,k)=>{ const c=row.getCell(k+1); c.value=v; c.font=F; c.border=border; c.alignment={vertical:k>=15&&k<=20?'top':'middle',wrapText:k>=4}; });
       row.getCell(cPrice).numFmt='#,##0';
       sizes.forEach((z,j)=>{ const c=row.getCell(cS0+j); c.border=border; c.alignment={horizontal:'center',vertical:'middle'}; c.font={...F,bold:true};
@@ -1694,7 +1694,7 @@ async function buildBook(qty, meta){
   else { const s0=r; for(const name of seriesNames){ const row=sum.getRow(r); row.getCell(1).value=name; row.getCell(2).value={formula:keyF('serCol','colors',name)}; row.getCell(3).value={formula:keyF('serCol','sizes',name)}; row.getCell(4).value={formula:keyF('serCol','qty',name)}; row.getCell(5).value={formula:keyF('serCol','amt',name)}; paintNum(row,5); r++; }
     const str=sum.getRow(r); str.getCell(1).value='合計'; paintTot(str,s0,5); r++; }
   r++;
-  sum.mergeCells(r,1,r,5); sum.getCell(r,1).value='系列寫成「Drop｜主題」，例如 Drop 5｜Cymatics Precision（Fall Active）。改數量後，已列出的系列會重算；本來沒下、這次才開始下的系列，要重新匯出才會出現。'; sum.getCell(r,1).font={...F,color:{argb:'FF6B6B70'}}; sum.getCell(r,1).alignment={wrapText:true,vertical:'top'}; sum.getRow(r).height=48; r+=2;
+  sum.mergeCells(r,1,r,5); sum.getCell(r,1).value='系列寫成「上市日期｜主題」，例如 2027/10/11 上市｜Cymatics Precision（Fall Active）。改數量後，已列出的系列會重算；本來沒下、這次才開始下的系列，要重新匯出才會出現。'; sum.getCell(r,1).font={...F,color:{argb:'FF6B6B70'}}; sum.getCell(r,1).alignment={wrapText:true,vertical:'top'}; sum.getRow(r).height=48; r+=2;
   sum.getCell(`A${r}`).value='在下單頁按「匯入 Excel 訂單本」選這個檔案，就能把數量帶回線上下單。'; sum.getCell(`A${r}`).font={...F,color:{argb:'FF6B6B70'}};
   if(brInfo){ let y=r+2; sum.getCell(`A${y}`).value='各分店下單'; sum.getCell(`A${y}`).font={...F,bold:true,size:12}; y++;
     ['分店','訂購總數','零售金額(NT$)'].forEach((h,k)=>{ const c=sum.getRow(y).getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.border=border; c.alignment={horizontal:'center'}; }); y++;
@@ -2152,7 +2152,7 @@ async function importBook(file){
     rowsOf('總表').forEach(row=>{ (row||[]).forEach((v,col)=>{ const k=txt(v); if(L[k]){ for(let j=col+1;j<=col+4;j++){ const x=row[j]; if(x!=null&&String(x).trim()){ dealer[L[k]]=String(x).trim(); break; } } } }); }); }
   const byEnColor={}, bySku={};
   ITEMS.forEach(i=>{ byEnColor[norm(i.en)+'|'+norm(i.color)]=i; if(i.sku&&!/待確認/.test(i.sku)) bySku[i.sku.toUpperCase()]=i; });
-  const SKIP=/MSRP|NT\$|韓幣|₩|價|訂購|零售|下單|售價|金額|合計|品名|顏色|款號|色碼|色號|月份|主題|Drop|品類|大類|性別|Icon|布料|尺寸|系列|商品|材質|備註|上市|ETA|圖|No\.|PAR|KEY/i;
+  const SKIP=/MSRP|NT\$|韓幣|₩|價|訂購|零售|下單|售價|金額|合計|品名|顏色|款號|色碼|色號|月份|主題|Drop|上市日期|品類|大類|性別|Icon|布料|尺寸|系列|商品|材質|備註|上市|ETA|圖|No\.|PAR|KEY/i;
   let branches=null;
   if(wb.Sheets['分店配貨']){ const rows=rowsOf('分店配貨'); let h=-1,hdr=[]; for(let r=0;r<Math.min(rows.length,12);r++){ const t=(rows[r]||[]).map(txt); if(t.includes('KEY')&&t.includes('尺寸')){ h=r; hdr=t; break; } }
     if(h>=0){ const iK=hdr.indexOf('KEY'), iZ=hdr.indexOf('尺寸'), iT=hdr.indexOf('合計'), iE=hdr.indexOf('英文品名'), iC=hdr.indexOf('顏色'); const names=hdr.slice(iZ+1,iT>iZ?iT:undefined).filter(Boolean);

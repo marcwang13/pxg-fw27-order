@@ -39,7 +39,7 @@ const NOTIFY_TO = 'marc_wang@emers.com,zero_wang@emers.com,zoe_chang@emers.com,v
 const REPLY_TO = 'emerswhlsystem.marc@gmail.com';   // 客人回信寄到系統信箱（群組只有系統能發文，不能當回信地址）
 
 const ORDER_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '聯絡人', '電話', 'Email', '訂單備註', '款色數', '件數', '零售金額', '分店數', '分店', '狀態', '帳號 Email', '最後修改'];
-const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', 'Drop', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '建議售價(NT$)', '零售金額'];
+const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', '上市日期', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '建議售價(NT$)', '零售金額'];
 
 // 管理者金鑰存在「專案設定 → 指令碼屬性」的 ADMIN_KEY（不寫在程式裡）
 function adminOk_(key) {
@@ -331,7 +331,7 @@ function writeOrderTab_(ss, log, oid, m, rows) {
   sh.getRange(8, 2).setFontWeight('bold');
 
   const top = info.length + 2;
-  const head = (hasBranch ? ['分店'] : []).concat(['分頁', 'Drop', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '建議售價(NT$)', '零售金額']);
+  const head = (hasBranch ? ['分店'] : []).concat(['分頁', '上市日期', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '建議售價(NT$)', '零售金額']);
   const body = order.map(k => {
     const g = groups[k], r = g.r;
     return (hasBranch ? [r[3]] : []).concat([r[4], r[5], r[6], r[7], r[9], r[8], r[10]], sizes.map(s => g.q[s] || ''), [g.qty, r[13], g.amt]);
