@@ -54,6 +54,28 @@ for it in items:
     elif st in HYBRID_VEST:
         add(it, HYBRID_VEST[st])
 
+# 經銷客戶中文版簡報（PXG_FW27_秋冬商品介紹_經銷客戶中文版.pptx，12/08）第 14–17 頁材質說明卡。
+# 簡報沒寫款號：羊毛針織內裡 4 款裡 1522、5508 原廠訂單表有明寫，其餘依說明卡照片對訂單表款式圖比對（Marc 12/08 同意掛上）
+TECH = {
+    'PLFPW6109': '羊毛針織內裡（Wool Jersey Lining）：柔軟內裡＋伸展性，保暖又不妨礙揮桿',
+    'PLFPW6205': '羊毛針織內裡（Wool Jersey Lining）：柔軟內裡＋伸展性，保暖又不妨礙揮桿',
+    'PLFPW1522': '羊毛針織內裡（Wool Jersey Lining）：柔軟內裡＋伸展性，保暖又不妨礙揮桿',
+    'PLFPW5508': '羊毛針織內裡（Wool Jersey Lining）：柔軟內裡＋伸展性，保暖又不妨礙揮桿',
+    'PLWPM1121': 'KARUISHI®：雙層針織＋刷毛內層，輕量保暖、耐磨',
+    'PLWPM4123': 'Octa-Like 填充：輕量保暖、透氣，不厚重，好疊穿',
+    'PLWPW4124': '2-in-1 防風羽絨上衣：防風結構＋羽絨填充，暖度和造型兼顧',
+    'PLWPW5113': 'THINDOWN®：薄片式彈性羽絨填充，不蓬，輪廓俐落',
+    'PLFPM5110': 'Smart Black®：熱傳導、蓄熱面料，適合冬天戶外',
+    'PLWPW5112': '可擴展腰頭：側邊拉鍊＋三角拼片，腰圍可以放寬',
+    'PLWPW4122': '冷染（Cold Dyeing）：細微色差、自然色澤，柔和帶點復古',
+    'PLFPM4116': '特殊雙重染色（Double Dyeing）：雙色融合、深淺變化，布面更立體',
+    'PLFPW4305': '縮絨羊毛（Boiled Wool）：熱和濕度處理增加密度，保暖、有挺度',
+}
+n['tech'] = 0
+for it in items:
+    if it.get('style') in TECH:
+        add(it, TECH[it['style']]); n['tech'] += 1
+
 head = s[:i]
 P.write_text(head + json.dumps(items, ensure_ascii=False) + s[j:], encoding='utf-8')
 print(n)

@@ -51,12 +51,12 @@ rep('。web=true 時不出現任何韓幣字樣', '', 1)
 
 # --- 資料檔 ---
 rep('<script src="ref.js?v=20261119u"></script>\n', '', 1)
-rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208b', 1, regex=True)
-rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208b', 1, regex=True)
-rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208b', 1, regex=True)
-rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208b', 1, regex=True)
-rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208b', 1, regex=True)
-rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208b', 1, regex=True)
+rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208c', 1, regex=True)
+rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208c', 1, regex=True)
+rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208c', 1, regex=True)
+rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208c', 1, regex=True)
+rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208c', 1, regex=True)
+rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208c', 1, regex=True)
 rep('window.DSTC_', 'window.PXG_'); rep('DSTC_REF.s', 'PXG_REF.s'); rep('window.DST_STORY', 'window.PXG_STORY')
 rep('// 實體圖（rp.js）：DSTC_RPI', '// 實體圖（rp.js）：PXG_RPI', 1)
 rep('// 同款借圖（rp.js DSTC_RPB）', '// 同款借圖（rp.js PXG_RPB）', 1)
@@ -72,6 +72,7 @@ s = s[:i] + r'''function dataNotes(web){
     nRP?`商品實體圖：${nRP} 款色已有實體圖，其餘款色以款式圖為主`:'商品實體圖待更新：目前以原廠款式圖為主',
     `款式圖：原廠訂單表附圖；同款多色並排的圖已依顏色裁成單色（${nPC} 款色），原表沒附這個顏色的就顯示同款圖`,
     '中文品名、商品特色、材質由艾盟仕依原廠英文資料整理',
+    '上市日為原廠全球上市日（Global Retail intro date：Drop 1 8/2、Drop 2 8/16、Drop 3 9/13、Drop 5 10/11、Drop 6 11/15、Drop 7 12/13）',
     '到貨月份（ETA）為預估到台月份：Drop 1、2 ETA 9月，Drop 3 ETA 10月，Drop 5 ETA 11月，Drop 6 ETA 12月，Drop 7 ETA 1月，實際以出貨通知為準'];
   if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個 Drop 重複列，網站只列一次（見該款備註）`);
   return L;
@@ -86,8 +87,8 @@ rep("const MONTH_ORDER = ['5月','6月','7月','8月','9月','10月','11月','12
 rep("const CG_ORDER=['上身','下身','配件','鞋類'];", "const CG_ORDER=['上身','下身','配件'];", 1)
 rep("let S = {sheet:'TRAINING',", "let S = {sheet:'D1 PRE-FALL',", 1)
 
-# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；Drop 標籤（不放上市日期） ---
-rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.drop||'';  // 只顯示 Drop，不放上市日期（Marc 12/08）", 1)
+# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；Drop＋原廠上市日標籤 ---
+rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.drop?`${it.drop}${it.launch?'・'+it.launch+' 上市':''}`:'';  // Drop＋原廠上市日（Marc 12/08 下午改回可以放）", 1)
 rep("${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.eb?`<span class=\"tag eb\">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}</div>",
     "${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.key?'<span class=\"tag eb\">形象穿搭</span>':''}</div>", 1)
 rep("<div class=\"code\">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>",
@@ -126,8 +127,8 @@ rep("${S.sheet+' 系列形象圖'}", "${S.sheet+' 展示間照片'}", None) if "
 rep("tb(hero,S.sheet+' 系列形象圖',S.sheet+' 系列形象圖')", "tb(hero,S.sheet+' 原廠形象穿搭',S.sheet+' 原廠形象穿搭')", 1)
 rep("let body=o.tech.replace(/^[^：]*：/,''), key=THEME_KEY[S.sheet+'|'+k]||'';", "let body=THEME_BODY[k]||o.tech.replace(/^[^：]*：/,''), key=THEME_KEY[S.sheet+'|'+k]||'';", 1)
 # 季節商品資訊 pick：'分頁|' 或 '分頁|品類'
-rep("if(it.sheet!==sh||it.theme!==th||seen.has(it.style)) continue;", "if(it.sheet!==sh||(th&&it.theme!==th&&it.cat!==th)||seen.has(it.style)) continue;", 1)
-rep("out.push({h,cap:th,nm:it.zh}); if(out.length>=2) break;", "out.push({h,cap:th||it.cat,nm:it.zh,id:it.id}); if(out.length>=(th?2:3)) break;", 1)
+rep("if(it.sheet!==sh||it.theme!==th||seen.has(it.style)) continue;", "if(sh[0]==='#'?it.style!==sh.slice(1):(it.sheet!==sh||(th&&it.theme!==th&&it.cat!==th))) continue; if(seen.has(it.style)) continue;", 1)
+rep("out.push({h,cap:th,nm:it.zh}); if(out.length>=2) break;", "out.push({h,cap:th||it.cat,nm:it.zh,id:it.id}); if(sh[0]==='#'||out.length>=(th?2:3)) break;", 1)
 
 # --- 尺寸：原廠 Size index（男上衣胸圍、男褲腰圍吋、女上衣胸圍、女褲腰圍 cm）---
 i = s.index("const SHOE=[];"); j = s.index("const SIZE_COLS={};", i)

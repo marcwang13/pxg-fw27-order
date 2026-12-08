@@ -181,7 +181,7 @@ def main():
         it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{drop}｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
               'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': ov, 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
-              'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
+              'launch': f'{launch.month}/{launch.day}', 'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)
     # 排序：分頁（Drop）→ 性別 → 大類 → 原表順序

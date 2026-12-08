@@ -628,7 +628,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261208b"></script>
+<script src="config.js?v=20261208c"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -693,11 +693,11 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261208b"></script>
-<script src="imgs.js?v=20261208b"></script>
-<script src="pc.js?v=20261208b"></script>
-<script src="rp.js?v=20261208b"></script>
-<script src="story.js?v=20261208b"></script>
+<script src="data.js?v=20261208c"></script>
+<script src="imgs.js?v=20261208c"></script>
+<script src="pc.js?v=20261208c"></script>
+<script src="rp.js?v=20261208c"></script>
+<script src="story.js?v=20261208c"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -719,7 +719,7 @@ const BY = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 // 單色款式圖：有裁切框的款色，款式圖（卡片、放大、Excel）只顯示該色。it.photos 只放實體圖（配色照），沒有就顯示「實體圖待更新」
 const PC = window.PXG_PC || {};
 const big = h=>`big/${h}.jpg`;
-const whenOf=it=>it.drop||'';  // 只顯示 Drop，不放上市日期（Marc 12/08）
+const whenOf=it=>it.drop?`${it.drop}${it.launch?'・'+it.launch+' 上市':''}`:'';  // Drop＋原廠上市日（Marc 12/08 下午改回可以放）
 // 資料待更新說明：網頁頂端與 Excel 訂單本「總表」共用同一份清單（數字依目前資料即時計算）
 function dataNotes(web){
   const nRP=ITEMS.filter(i=>i.hasRP).length, nPC=ITEMS.filter(i=>PC[i.id]).length, nDup=ITEMS.filter(i=>/也列了這個品號/.test(i.note||'')).length;
@@ -729,6 +729,7 @@ function dataNotes(web){
     nRP?`商品實體圖：${nRP} 款色已有實體圖，其餘款色以款式圖為主`:'商品實體圖待更新：目前以原廠款式圖為主',
     `款式圖：原廠訂單表附圖；同款多色並排的圖已依顏色裁成單色（${nPC} 款色），原表沒附這個顏色的就顯示同款圖`,
     '中文品名、商品特色、材質由艾盟仕依原廠英文資料整理',
+    '上市日為原廠全球上市日（Global Retail intro date：Drop 1 8/2、Drop 2 8/16、Drop 3 9/13、Drop 5 10/11、Drop 6 11/15、Drop 7 12/13）',
     '到貨月份（ETA）為預估到台月份：Drop 1、2 ETA 9月，Drop 3 ETA 10月，Drop 5 ETA 11月，Drop 6 ETA 12月，Drop 7 ETA 1月，實際以出貨通知為準'];
   if(nDup) L.push(`原廠訂單表有 ${nDup} 個品號在兩個 Drop 重複列，網站只列一次（見該款備註）`);
   return L;
@@ -1315,7 +1316,7 @@ VIEWS.forEach(v=>$('#v-'+v).addEventListener('click',()=>setView(v)));
 // 季節商品資訊圖文：sx＝系列圖（series/），pick＝'分頁|系列' 自動抓該系列有圖的商品（同款只取一張，每系列最多 2 款）
 function storyPicks(key){
   const [sh,th]=key.split('|'); const seen=new Set(), out=[];
-  for(const it of ITEMS){ if(it.sheet!==sh||(th&&it.theme!==th&&it.cat!==th)||seen.has(it.style)) continue; const h=(it.photos&&it.photos[0])||it.doll; if(!h||!hasImg(h)) continue; seen.add(it.style); out.push({h,cap:th||it.cat,nm:it.zh,id:it.id}); if(out.length>=(th?2:3)) break; }
+  for(const it of ITEMS){ if(sh[0]==='#'?it.style!==sh.slice(1):(it.sheet!==sh||(th&&it.theme!==th&&it.cat!==th))) continue; if(seen.has(it.style)) continue; const h=(it.photos&&it.photos[0])||it.doll; if(!h||!hasImg(h)) continue; seen.add(it.style); out.push({h,cap:th||it.cat,nm:it.zh,id:it.id}); if(sh[0]==='#'||out.length>=(th?2:3)) break; }
   return out;
 }
 function storyGal(c){
