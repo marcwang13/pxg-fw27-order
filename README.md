@@ -10,7 +10,7 @@
 ## 分頁與篩選
 - 分頁＝原廠 Drop：D1 PRE-FALL、D2 BLACK DENIM、D3 BLACK DENIM LAYERED、D5 FALL ACTIVE、D6 EARLY WINTER、D7 WINTER CORE（原廠沒有 Drop 4）。
 - 性別 → 大類（上身／下身／配件，`cgOf()`）→ 分頁。
-- 卡片標「Drop N・上市日」，上市日是原廠 Global Retail intro date。
+- 卡片只標 Drop，不放上市日期（Marc 12/08）；`mon` 也存 Drop。
 
 ## 尺寸
 原廠 Size index（灰格＝不開，跟 index 一致）：

@@ -51,12 +51,12 @@ rep('。web=true 時不出現任何韓幣字樣', '', 1)
 
 # --- 資料檔 ---
 rep('<script src="ref.js?v=20261119u"></script>\n', '', 1)
-rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208a', 1, regex=True)
-rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208a', 1, regex=True)
-rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208a', 1, regex=True)
-rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208a', 1, regex=True)
-rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208a', 1, regex=True)
-rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208a', 1, regex=True)
+rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208b', 1, regex=True)
+rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208b', 1, regex=True)
+rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208b', 1, regex=True)
+rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208b', 1, regex=True)
+rep(re.escape('rp.js?v=') + r'\w+', 'rp.js?v=20261208b', 1, regex=True)
+rep(re.escape('story.js?v=') + r'\w+', 'story.js?v=20261208b', 1, regex=True)
 rep('window.DSTC_', 'window.PXG_'); rep('DSTC_REF.s', 'PXG_REF.s'); rep('window.DST_STORY', 'window.PXG_STORY')
 rep('// 實體圖（rp.js）：DSTC_RPI', '// 實體圖（rp.js）：PXG_RPI', 1)
 rep('// 同款借圖（rp.js DSTC_RPB）', '// 同款借圖（rp.js PXG_RPB）', 1)
@@ -68,7 +68,6 @@ s = s[:i] + r'''function dataNotes(web){
   const nRP=ITEMS.filter(i=>i.hasRP).length, nPC=ITEMS.filter(i=>PC[i.id]).length, nDup=ITEMS.filter(i=>/也列了這個品號/.test(i.note||'')).length;
   const L=['台灣定價待定（網頁不顯示價格，Excel 售價、金額欄先空白）',
     '最終可下單款式、台灣主打款，待確認',
-    '上市日是原廠全球上市目標日（8 月初到 12 月中分六波），實際到貨以業務通知為準',
     '尺寸依原廠訂單表各款開放尺寸：男上衣 M–2XL（胸圍 95–110）、男褲 S–4XL（腰圍 29–38 吋）、女上衣 XS–L（85–100）、女褲 XXS–L（腰圍 61–73 cm）、配件 F',
     nRP?`商品實體圖：${nRP} 款色已有實體圖，其餘款色以款式圖為主`:'商品實體圖待更新：目前以原廠款式圖為主',
     `款式圖：原廠訂單表附圖；同款多色並排的圖已依顏色裁成單色（${nPC} 款色），原表沒附這個顏色的就顯示同款圖`,
@@ -82,12 +81,12 @@ s = s[:i] + r'''function dataNotes(web){
 rep("const SHEETS = ['NEO-ARCHIVE','TRAINING','RUNNING','INSPIRED','SNOW','WOMENS SNOW','PREMIUM TECH ESSENTIAL','WOMENS','ACC 配件','FTW RUNNING','FTW MOVEWEAR'];",
     "const SHEETS = ['D1 PRE-FALL','D2 BLACK DENIM','D3 BLACK DENIM LAYERED','D5 FALL ACTIVE','D6 EARLY WINTER','D7 WINTER CORE'];", 1)
 rep("const TAB_ORDER = ['RUNNING','INSPIRED','TRAINING','SNOW','WOMENS SNOW','PREMIUM TECH ESSENTIAL','WOMENS','ACC 配件','NEO-ARCHIVE','FTW RUNNING','FTW MOVEWEAR'];", "const TAB_ORDER = SHEETS.slice();", 1)
-rep("const MONTH_ORDER = ['5月','6月','7月','8月','9月','10月','11月','12月'];", "const MONTH_ORDER = ['8月','9月','10月','11月','12月'];", 1)
+rep("const MONTH_ORDER = ['5月','6月','7月','8月','9月','10月','11月','12月'];", "const MONTH_ORDER = ['Drop 1','Drop 2','Drop 3','Drop 5','Drop 6','Drop 7'];", 1)
 rep("const CG_ORDER=['上身','下身','配件','鞋類'];", "const CG_ORDER=['上身','下身','配件'];", 1)
 rep("let S = {sheet:'TRAINING',", "let S = {sheet:'D1 PRE-FALL',", 1)
 
-# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；Drop 與上市日標籤 ---
-rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.drop?`${it.drop}・${String(it.launch||'').replace(/^\\d+\\//,'')} 上市`:'';", 1)
+# --- 卡片：台灣定價待定照 DSTC；尺寸是原廠實際開放尺寸，拿掉「尺寸待更新」；Drop 標籤（不放上市日期） ---
+rep("const big = h=>`big/${h}.jpg`;", "const big = h=>`big/${h}.jpg`;\nconst whenOf=it=>it.drop||'';  // 只顯示 Drop，不放上市日期（Marc 12/08）", 1)
 rep("${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.eb?`<span class=\"tag eb\">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}</div>",
     "${it.icon?`<span class=\"tag\">${esc(it.icon)}</span>`:''}${it.key?'<span class=\"tag eb\">形象穿搭</span>':''}</div>", 1)
 rep("<div class=\"code\">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>",
@@ -107,12 +106,12 @@ rep(".replace((it.run==='U'?/(<label class=\"sz[^\"]*\"><span>M<small)/:/(?!)/),
 # --- Drop（系列）介紹：文字整理自原廠展示間 ZONE 說明頁，照片 series/z1–z5 ---
 i = s.index('const SHEET_INTRO={'); j = s.index('const SXV=', i)
 s = s[:i] + r'''const SHEET_INTRO={
- 'D1 PRE-FALL':{t:'8 月初上市的夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
- 'D2 BLACK DENIM':{t:'8 月中上市。黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
- 'D3 BLACK DENIM LAYERED':{t:'9 月中上市，延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
- 'D5 FALL ACTIVE':{t:'10 月中上市，本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
- 'D6 EARLY WINTER':{t:'11 月中上市，給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
- 'D7 WINTER CORE':{t:'12 月中上市，深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
+ 'D1 PRE-FALL':{t:'夏末系列。白與灰為底，滾邊和 LOGO 用紅色點綴，男女裝一起看很一致。女裝主推網眼上衣配裙子的套裝，天熱也透氣；男裝是泡泡紗防風外套＋短褲套裝，泡泡紗的凹凸紋理讓白灰色更有層次。',k:'女網眼上衣／網眼傘襬裙／網眼拉鍊背心、男泡泡紗防風外套＋套裝短褲'},
+ 'D2 BLACK DENIM':{t:'黑白為主，在 PXG 招牌黑上用丹寧感布料，靠布面紋理讓黑色有新鮮感。男裝加入霧粉、女裝用淡粉，跟黑白放在一起不突兀。女裝有針織和梭織套裝，上下身布料與顏色接得起來。',k:'丹寧感短袖翻領針織衫、丹寧感連身褲、印花皺褶套頭外套、8.5 吋 HYBRID 腳架球袋'},
+ 'D3 BLACK DENIM LAYERED':{t:'延續 Black Denim 的黑白灰，重點是換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣，下身有錐形長褲、百褶裙、A 字裙和寬版長褲。',k:'男假兩件翻領毛衣、雙色麻花紗錐形長褲；女經典防風外套、拉鍊針織背心'},
+ 'D5 FALL ACTIVE':{t:'本季主題 Cymatics Precision：把看不見的振動，用布料質感、織紋、光澤和多種染色表現出來。男女都有喀什米爾單品，搭假兩件細節和寬褲。無壓條外套用特殊車縫取代壓條，輕、軟、好活動；深紅是本季重點色。',k:'無壓條皺褶防風外套、喀什米爾圓領毛衣／針織外套、條紋寬版長褲、GENO MA-1 飛行外套'},
+ 'D6 EARLY WINTER':{t:'給初冬下場用。以薄鋪棉混材和防風單品為主，天冷好疊穿；刷毛單品加強保暖，長褲用有紋理的布料，簡單搭也有層次。冬季帽款、耳罩、脖圍從這一波開始。',k:'防風羽絨針織外套、混材可拆帽毛衣、再生羊毛鋪棉外套、保暖鋪棉微錐形長褲'},
+ 'D7 WINTER CORE':{t:'深冬打球需要的保暖和活動性：多款針織混材和羽絨單品，冷天保住體溫、揮桿不卡。女裝主推冬季套裝，整套穿完整，分開單穿也好搭。',k:'D.O. 中量／厚磅羽絨、ZEROG 輕量羽絨背心、縮褶厚磅羽絨外套、貼合保暖長褲'}
 };
 const THEME_KEY={};
 const SERIES_HERO={'D1 PRE-FALL':'z1','D2 BLACK DENIM':'z2','D5 FALL ACTIVE':'z3','D6 EARLY WINTER':'z4','D7 WINTER CORE':'z5'};

@@ -173,10 +173,9 @@ def main():
                 THUMB[h] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
         else: issues.append(f'沒有款式圖：{sku}')
         no[sheet] += 1
-        it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': f'{launch.month}月', 'theme': '', 'series': f'{drop}｜{theme}', 'drop': drop,
+        it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{drop}｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
               'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': ov, 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
-              'launch': f'{launch.year}/{launch.month}/{launch.day}', 'etd': f'{etd.year}/{etd.month}/{etd.day}' if etd else '',
               'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)

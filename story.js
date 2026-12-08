@@ -4,20 +4,19 @@
 window.PXG_STORY = {
   season: {
     title: 'FW27 季節商品資訊',
-    lead: 'FW27 分六波上市，從 8 月初的夏末輕薄款一路接到 12 月的冬季保暖款。前三波是 Pre-Fall 和 Black Denim，白、灰、黑為主，用網眼、泡泡紗、丹寧感布料做出表面變化；後三波是本季主題 Cymatics Precision，從秋季喀什米爾、無壓條外套，到初冬防風混材、深冬羽絨與保暖套裝。',
+    lead: 'FW27 分六波，從夏末輕薄款一路接到冬季保暖款。前三波是 Pre-Fall 和 Black Denim，白、灰、黑為主，用網眼、泡泡紗、丹寧感布料做出表面變化；後三波是本季主題 Cymatics Precision，從秋季喀什米爾、無壓條外套，到初冬防風混材、深冬羽絨與保暖套裝。',
     sections: [
       {
-        h: '上市節奏',
-        note: '上市日為原廠全球上市目標日，實際到貨以業務通知為準。',
+        h: '六波 Drop',
         table: {
-          head: ['Drop', '上市', '主題', '重點'],
+          head: ['Drop', '主題', '重點'],
           rows: [
-            ['Drop 1', '8 月初', 'Pre-Fall（Mesh Mix）', '白灰配色、紅色滾邊；女網眼上衣＋裙套裝，男泡泡紗外套＋短褲套裝'],
-            ['Drop 2', '8 月中', 'Black Denim（Denim Texture）', '黑白為主，丹寧感布料；男霧粉、女淡粉點色'],
-            ['Drop 3', '9 月中', 'Black Denim（Layered）', '換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣'],
-            ['Drop 5', '10 月中', 'Cymatics Precision（Fall Active）', '喀什米爾、假兩件、寬褲、無壓條外套，深紅是本季重點色'],
-            ['Drop 6', '11 月中', 'Cymatics Precision（Early Winter）', '薄鋪棉混材、防風針織、刷毛保暖，冬季帽款與耳罩'],
-            ['Drop 7', '12 月中', 'Cymatics Precision（Winter Core）', '羽絨外套與背心、針織混材羽絨、貼合保暖長褲']
+            ['Drop 1', 'Pre-Fall（Mesh Mix）', '白灰配色、紅色滾邊；女網眼上衣＋裙套裝，男泡泡紗外套＋短褲套裝'],
+            ['Drop 2', 'Black Denim（Denim Texture）', '黑白為主，丹寧感布料；男霧粉、女淡粉點色'],
+            ['Drop 3', 'Black Denim（Layered）', '換季疊穿：長袖 POLO、底層衣、針織背心、假兩件毛衣'],
+            ['Drop 5', 'Cymatics Precision（Fall Active）', '喀什米爾、假兩件、寬褲、無壓條外套，深紅是本季重點色'],
+            ['Drop 6', 'Cymatics Precision（Early Winter）', '薄鋪棉混材、防風針織、刷毛保暖，冬季帽款與耳罩'],
+            ['Drop 7', 'Cymatics Precision（Winter Core）', '羽絨外套與背心、針織混材羽絨、貼合保暖長褲']
           ]
         }
       },
@@ -35,7 +34,7 @@ window.PXG_STORY = {
             '女裝有針織和梭織兩種套裝，上下身布料與顏色接得起來，整套穿最完整。'
           ]},
           { t: 'Drop 3｜Black Denim（Layered）', pick: ['D3 BLACK DENIM LAYERED|'], b: [
-            '延續 Black Denim 的黑白灰，9 月換季上市，重點是疊穿。',
+            '延續 Black Denim 的黑白灰，重點是換季疊穿。',
             '男裝：經典長袖 POLO、長袖底層衣、圓領毛衣、假兩件翻領毛衣、雙色錐形長褲。',
             '女裝：經典防風外套、紋理背心、拉鍊針織背心、百褶裙與 A 字裙、寬版長褲。'
           ]},
