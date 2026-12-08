@@ -2,7 +2,7 @@
 
 照 DESCENTE 27FW 正式訂貨（DSTC，`dst-27fw-main-order`）架構複製：一張卡片＝一款（同款多色列在一起），性別／大類／系列（Drop）篩選，尺寸格填數量，下單總覽、下單分析，Excel 訂單本（含款式圖）匯出／匯入，Apps Script 收單，管理頁一鍵統整交單（含分析）。交接規則看 DSTC repo 的 `ORDER_SYSTEMS_HANDOFF.md`（唯一正本）。
 
-368 款色／175 款（原廠表 369 列，`PLFPW5602-21` 在 Drop 1、Drop 2 重複列，網站只列 Drop 1）。來源：原廠 `FW27_Partner_order_management_list_template_V10_PXG_EMERS_TW_no_Price.xlsx`。
+368 款色／175 款（原廠表 369 列，`PLFPW5602-21` 在 Drop 1、Drop 2 重複列，網站只列 Drop 1）。來源：原廠 `FW27_Partner_order_management_list_template_V10_PXG_EMERS_TW_no_Price.xlsx`（12/08 Marc 再給的 `PXG_FW27_from_marc_1208.xlsx` 重跑 build_data 結果完全相同：沒有價格、圖也是同一批）。補充來源：原廠 `FW27 PXG CONVENTION / GTM UPDATE` 簡報（12/08），由 `tools/apply_deck.py` 套進 data.js。
 
 ## 價格
 台灣定價待定，`data.js` 的 `price` 全是 0。網頁不顯示價格（卡片「台灣定價待定」），Excel「建議售價(NT$)」「零售金額(NT$)」欄空白。定價出來後：把 `price` 換成台幣，卡片 `.price` 改回顯示價格、打開 `#t-amt`，`dataNotes()` 拿掉第一條，`apps-script/Code.gs` 通知信合計補回金額。
@@ -10,7 +10,9 @@
 ## 分頁與篩選
 - 分頁＝原廠 Drop：D1 PRE-FALL、D2 BLACK DENIM、D3 BLACK DENIM LAYERED、D5 FALL ACTIVE、D6 EARLY WINTER、D7 WINTER CORE（原廠沒有 Drop 4）。
 - 性別 → 大類（上身／下身／配件，`cgOf()`）→ 分頁。
-- 卡片只標 Drop，不放上市日期（Marc 12/08）；`mon` 也存 Drop。
+- 卡片只標 Drop，不放上市日期（Marc 12/08）。`mon`＝ETA 到台月份（原廠 Global Retail intro date＋1 個月：D1/D2 ETA 9月、D3 10月、D5 11月、D6 12月、D7 1月），只出現在下單分析「依月份／交期」和資料待更新說明，不放原廠日期。
+- `theme`＝簡報的命名系列／重點：ZERO-G、ZEN-O（GENO MA-1）、RICON（RECON 袖線款）、喀什米爾（Drop 5–7 服裝、喀什米爾成分的款）、無壓條拉鍊（YKK AiryString®）。系列介紹會出主題卡（同 DSTC），說明在 `index.html` 的 `THEME_BODY`、主打在 `THEME_KEY`。
+- Drop 4＝DARKNESS 新副線，原廠另開 spot 訂單，不在本訂貨。
 
 ## 尺寸
 原廠 Size index（灰格＝不開，跟 index 一致）：
@@ -26,10 +28,11 @@
 - 款式圖：原廠表內嵌 2D 圖（同列多張時取最後一張，前面是原表殘留的錯置圖），`big/<md5前12>.jpg`（長邊 ≤1400），縮圖在 `imgs.js`。
 - 多色並排圖：`pc.js`（`window.PXG_PC`）裁成單色，339 款色。`tools/percolor.py` 自動切＋配色，人工修正在 `tools/pc_override.json`（2026-12-08 目視全檢）。
 - 實體圖：還沒有（Marc 之後給連結）。`rp.js` 目前是空的，結構同 DSTC（`PXG_RP`／`PXG_RPI`／`PXG_RPB`…）。
-- `series/z1–z5.jpg`：原廠展示間 ZONE 1–5 說明頁照片（手機翻拍裁切），對應 Drop 1、2、5、6、7，用在系列介紹與季節商品資訊。
+- `series/l1、l2、l5、l6、l7.jpg`：原廠 GTM 簡報「FW2027 MONTHLY PRODUCT STRATEGY」的 Pinnacle 形象穿搭娃娃圖（PDF 內嵌原檔＋透明遮罩合成白底，不放大），對應 FALL0＝Drop 1、FALL1＝Drop 2／3、FALL2＝Drop 5、WINTER1＝Drop 6、WINTER2＝Drop 7。`series/ykk.jpg`：YKK AiryString® 無壓條拉鍊說明。原本的 z1–z5（展示間手機翻拍）已移除，手機翻拍只取文字，不當圖用（Marc 12/08）。
+- 款式圖解析度：原廠表內嵌圖本身就小，96 款（209 款色）單色裁切後高度不到 250px，清單在 `tools/match/lowres_images.tsv`，要原廠提供高解析 2D 圖才能換。簡報裡的 FRANCHISE／喀什米爾款式圖跟訂單表款式、配色不一樣，不能拿來替換。
 
 ## 季節商品資訊
-`story.js`（`window.PXG_STORY`），文字整理自展示間 ZONE 說明頁。Drop 3 沒有 ZONE 頁，從商品資料整理。
+`story.js`（`window.PXG_STORY`），文字整理自展示間 ZONE 說明頁與 GTM 簡報（本季設計方向、配色、FRANCHISE 命名系列、喀什米爾擴充、無壓條拉鍊、DARKNESS 新副線）。Drop 3 沒有 ZONE 頁，從商品資料整理。
 
 ## 檔案
 | 檔案 | 說明 |
@@ -38,6 +41,7 @@
 | `config.js` | `SUBMIT_URL`。留空＝傳單模式 |
 | `data.js` | `window.SDR_ITEMS`，一筆＝一個款色 |
 | `apps-script/Code.gs` | 收單程式（由 2XU 版改品牌字串、尺寸順序、拿掉金額） |
+| `tools/apply_deck.py` | 把 GTM 簡報的 ETA、主題、商品說明套進 data.js（可重複跑） |
 | `tools/build_data.py` | 從原廠表重產 `data.js`、`imgs.js`、`big/`；中文品名、品類、特色、材質對照都在裡面 |
 | `tools/match/issues.txt` | 重產時的資料問題清單 |
 
@@ -46,6 +50,7 @@
 ## 重產
 ```
 python3 -I tools/build_data.py
+python3 -I tools/apply_deck.py     # 一定要接在 build_data 後面（ETA、主題、簡報說明）
 python3 -I tools/percolor.py
 python3 -I tools/adapt_from_dstc.py     # 只有改 index.html 時
 python3 -m http.server 8813             # 本機預覽
