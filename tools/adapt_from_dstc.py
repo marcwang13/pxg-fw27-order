@@ -51,7 +51,7 @@ rep('。web=true 時不出現任何韓幣字樣', '', 1)
 
 # --- 資料檔 ---
 rep('<script src="ref.js?v=20261119u"></script>\n', '', 1)
-rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208d', 1, regex=True)
+rep(re.escape('config.js?v=') + r'\w+', 'config.js?v=20261208e', 1, regex=True)
 rep(re.escape('data.js?v=') + r'\w+', 'data.js?v=20261208d', 1, regex=True)
 rep(re.escape('imgs.js?v=') + r'\w+', 'imgs.js?v=20261208d', 1, regex=True)
 rep(re.escape('pc.js?v=') + r'\w+', 'pc.js?v=20261208d', 1, regex=True)
