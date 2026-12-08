@@ -79,6 +79,9 @@ def main():
             x0 = max(0, x0 - pad); x1 = min(W, x1 + pad); y0 = max(0, y0 - pad); y1 = min(H, y1 + pad)
             PC[its[a]['id']] = [round(x0 / W, 4), round(y0 / H, 4), round(x1 / W, 4), round(y1 / H, 4)]
         log.append(f'{h}\t{len(ps)} 配色 / {len(its)} 款色\t自動\t' + ','.join(f"{i['id']}→{perm[a]+1}" for a, i in enumerate(its)))
+    # 2026-12-08 目視全檢過的裁切框（比例，跟圖片解析度無關）優先，避免重產圖片後自動切法跑掉
+    if os.path.exists(R + 'tools/pc_reviewed.json'):
+        PC.update(json.load(open(R + 'tools/pc_reviewed.json')))
     for k, v in ov.items():
         if v is None: PC.pop(k, None)
         else: PC[k] = v

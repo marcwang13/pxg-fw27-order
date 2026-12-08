@@ -168,7 +168,12 @@ def main():
             if h not in THUMB:
                 pil = Image.open(io.BytesIO(data)).convert('RGBA')
                 bg = Image.new('RGB', pil.size, 'white'); bg.paste(pil, mask=pil.split()[3]); pil = bg
-                big = pil.copy(); big.thumbnail((1400, 1400)); big.save(R + f'big/{h}.jpg', quality=88)
+                big = pil.copy()
+                # 原廠表內嵌圖解析度低（中位數約 630px 寬、一張圖並排 2–3 色）：小圖用 Lanczos 放大到約 1600px 寬再稍微銳化，網頁放大與裁單色時線條比較清楚
+                if big.width < 1600:
+                    f = min(3.0, 1600 / big.width); big = big.resize((round(big.width * f), round(big.height * f)), Image.LANCZOS)
+                    from PIL import ImageFilter; big = big.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+                big.thumbnail((2000, 2000)); big.save(R + f'big/{h}.jpg', quality=93)
                 t = pil.copy(); t.thumbnail((360, 360)); b = io.BytesIO(); t.save(b, 'JPEG', quality=78)
                 THUMB[h] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
         else: issues.append(f'沒有款式圖：{sku}')
