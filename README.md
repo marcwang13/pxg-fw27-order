@@ -57,3 +57,6 @@ python3 -m http.server 8813             # 本機預覽
 ```
 
 訂單編號前綴 `PXG27-`，localStorage 前綴 `pxg-`，交單檔 `PXG_FW27_交單彙整_YYYYMMDD.xlsx`（折數暫沿用 5 折）。
+
+## 收單後台（2026-12-08 開通）
+試算表「PXG FW27 經銷訂貨 線上訂單」`1MrtbfjUgOUmvJLuJj4qagmefDwbH65jxLk-qLVRmVL4`，Apps Script「PXG FW27 收單」（marc_wang@emers.com 名下，網頁應用程式：執行身分我、存取任何人），網址在 `config.js`。內部通知寄固定 8 人名單（`apps-script/Code.gs` 的 NOTIFY_TO）。改 Code.gs 後要「管理部署 → 鉛筆 → 新版本 → 部署」，網址不變。
