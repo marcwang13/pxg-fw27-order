@@ -1,8 +1,8 @@
 /**
  * PXG FW27 經銷訂貨：收單程式（Google Apps Script，綁在 Google 試算表上）
  *
- * 安裝（照 DSTC／WAAC：系統帳號 emerswhlsystem.marc@gmail.com 名下，逐步說明見 PXG repo README）：
- * 1. 系統帳號新增 Google 試算表「PXG FW27 經銷訂貨 線上訂單」→ 選單「擴充功能」→「Apps Script」
+ * 安裝（2026-12-08 建在 marc_wang@emers.com 名下，同 PF1F；之後要搬系統帳號 emerswhlsystem.marc@gmail.com 再改 NOTIFY_TO 回會員群組）：
+ * 1. 新增 Google 試算表「PXG FW27 經銷訂貨 線上訂單」→ 選單「擴充功能」→「Apps Script」
  * 2. 把這個檔案的內容整份貼上取代原本的程式碼，儲存
  * 3. 右上「部署」→「新增部署作業」→ 類型選「網頁應用程式」
  *    執行身分：我；誰可以存取：所有人 → 部署 → 依畫面授權
@@ -34,7 +34,8 @@
  */
 
 const LOGO_URL = 'https://emerswhl-restock.surge.sh/brand/logo-full.png';
-const NOTIFY_TO = 'emerswhl-members@googlegroups.com';   // 11/11 起寄 EMERS WHL 會員群組（所有會員，排除只有體系權限）
+// PXG 後台暫放 marc_wang@emers.com 名下（同 PF1F），會員群組只收系統帳號發的信，所以內部通知改寄固定名單
+const NOTIFY_TO = 'marc_wang@emers.com,zero_wang@emers.com,zoe_chang@emers.com,vince_tian@emers.com,david_wu@emers.com,benson_wang@emers.com,max_lee@emers.com,kai_weng@emers.com';
 const REPLY_TO = 'emerswhlsystem.marc@gmail.com';   // 客人回信寄到系統信箱（群組只有系統能發文，不能當回信地址）
 
 const ORDER_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '聯絡人', '電話', 'Email', '訂單備註', '款色數', '件數', '零售金額', '分店數', '分店', '狀態', '帳號 Email', '最後修改'];
