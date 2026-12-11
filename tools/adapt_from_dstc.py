@@ -1,5 +1,8 @@
 # 把 DSTC 範本 index.html（dst-27fw-main-order，先複製成 index.html.dstc_base）改成 PXG FW27 版 index.html。
 # 照 2XU 的 adapt_from_dstc.py 做法：每條取代都檢查次數，對不上就停，方便範本更新後重跑、逐條核對。
+import sys as _sys
+if '--force' not in _sys.argv:
+    _sys.exit('停用：index.html 之後有直接修改（Grok 手機版、放大工具、價格區塊、12/11 同步 DSTC），重跑會蓋掉。要改 index.html 請直接改檔。真的要從 DSTC 重產才加 --force。')
 import re, sys, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 s = open(R + 'index.html.dstc_base').read()

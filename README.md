@@ -30,7 +30,10 @@
 - 實體圖（2026-12-11）：來源 Drive「PXG FW27 images / PXG Sample Photos」（Greta 上傳的韓國展示會樣品照）。檔名＝原廠訂單本 T 欄 Sample number，對照存在 `tools/rp_src.json`；圖檔 `big/rp_<樣品號>[_n].jpg`（長邊 1600px）；`python3 -I tools/build_rp.py` 產生 `rp.js`（結構同 DSTC）。
   - 338 款色有自己的實拍（每個樣品號依檔名排序：第一張正面、第二張背面；配件寫實體照 1／2）；27 款色借同款別色（PXG_RPB）；3 款色沒有圖（PLWPF9633-01／-21、PLWPM8803-21）。
   - 目視存疑 7 款（照片顏色和色號對不上）寫在 `build_rp.py` 的 NOTE，網站顯示黃字「不一定正確」。266-2.jpg 檔名少一碼，是 2667（PLWPM4129-41）的背面；4308（暖手套）訂單本沒有，未使用。
-  - 重建順序：build_data → apply_deck → percolor → build_rp → adapt_from_dstc。
+  - 重建資料順序：build_data → apply_deck → percolor → build_rp（只產 data.js／imgs.js／pc.js／rp.js）。
+- **index.html 直接改**，不要再跑 `tools/adapt_from_dstc.py`（已加保護，要 --force 才會跑）：12/08 之後 Grok 與 Claude 都直接改過 index.html，重產會蓋掉。
+- 台灣建議售價（2026-12-11）：Drive「PXG FW27 images」的 `…_TW_SRP NTD.xlsx` CI 欄「SRP NT$」，存成 `tools/srp_ntd.json`，build_data 讀進 price。368 款色都有價。PLFPW9527 遮陽帽兩色不同價（中灰 4,700／黑 3,800），照原表。
+- 12/11 同步 DSTC：資料待更新說明拿掉（網頁與 Excel 總表 G 欄）、沒有實體圖寫「沒有實體圖」、頁首按鈕改「本次下單-季節商品資訊／系列樹狀圖」、config.js 加 DEADLINE（有填才顯示交單截止標籤）。沒做的：銷售數據相關（過往參考、熱賣排序、銷售佔比）、原廠變更（PXG 沒資料）、下單教學影片（DSTC 的影片是 DESCENTE 畫面）。
 - `series/l1、l2、l5、l6、l7.jpg`：原廠 GTM 簡報「FW2027 MONTHLY PRODUCT STRATEGY」的 Pinnacle 形象穿搭娃娃圖（PDF 內嵌原檔＋透明遮罩合成白底，不放大），對應 FALL0＝Drop 1、FALL1＝Drop 2／3、FALL2＝Drop 5、WINTER1＝Drop 6、WINTER2＝Drop 7。`series/ykk.jpg`：YKK AiryString® 無壓條拉鍊說明。原本的 z1–z5（展示間手機翻拍）已移除，手機翻拍只取文字，不當圖用（Marc 12/08）。
 - 款式圖解析度：原廠表內嵌圖本身就小，96 款（209 款色）單色裁切後高度不到 250px，清單在 `tools/match/lowres_images.tsv`，要原廠提供高解析 2D 圖才能換。簡報裡的 FRANCHISE／喀什米爾款式圖跟訂單表款式、配色不一樣，不能拿來替換。
 

@@ -4,6 +4,7 @@ import openpyxl, json, hashlib, io, os, re, base64, sys, collections
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 SRC = R + 'sources/PXG_FW27_order_list.xlsx'
+SRP = json.load(open(R + 'tools/srp_ntd.json', encoding='utf-8'))['price']  # 台灣建議售價（SRP NT$ 版訂單本）
 
 # ---- 對照表 ----
 DROP = {  # 原表 Concept → (分頁, 系列, Drop)
@@ -181,7 +182,7 @@ def main():
         it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{launch.year}/{launch.month}/{launch.day} 上市｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
               'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': ov, 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
-              'launch': f'{launch.year}/{launch.month}/{launch.day}', 'price': 0, 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
+              'launch': f'{launch.year}/{launch.month}/{launch.day}', 'price': SRP.get(sku, 0), 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)
     # 排序：分頁（Drop）→ 性別 → 大類 → 原表順序
@@ -196,7 +197,7 @@ def main():
     cnt = collections.Counter()
     for i in items: cnt[i['sheet']] += 1; i['no'] = str(cnt[i['sheet']])
     with open(R + 'data.js', 'w') as f:
-        f.write('/* PXG FW27 經銷訂貨商品資料：tools/build_data.py 由原廠 Partner order management list 產生。一筆＝一個款色。台灣定價待定（price 0）。 */\n')
+        f.write('/* PXG FW27 經銷訂貨商品資料：tools/build_data.py 由原廠 Partner order management list 產生。一筆＝一個款色。price＝台灣建議售價（tools/srp_ntd.json）。 */\n')
         f.write('window.SDR_ITEMS=' + json.dumps(items, ensure_ascii=False) + ';\n')
     with open(R + 'imgs.js', 'w') as f: f.write('window.SDR_IMG=' + json.dumps(THUMB) + ';\n')
     os.makedirs(R + 'tools/match', exist_ok=True)
