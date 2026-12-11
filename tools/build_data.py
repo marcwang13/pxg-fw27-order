@@ -4,7 +4,15 @@ import openpyxl, json, hashlib, io, os, re, base64, sys, collections
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 SRC = R + 'sources/PXG_FW27_order_list.xlsx'
-SRP = json.load(open(R + 'tools/srp_ntd.json', encoding='utf-8'))['price']  # 台灣建議售價（SRP NT$ 版訂單本）
+_SRP = json.load(open(R + 'tools/srp_ntd.json', encoding='utf-8'))
+SRP = _SRP['price']  # 台灣建議售價（SRP NT$ 版訂單本）
+TWN = _SRP.get('twnote', {})  # 台灣端備註 → 放進商品說明（ov）最前面
+def with_twnote(sku, ov):
+    n = TWN.get(sku, '')
+    if not n: return ov
+    if re.search(r'PL[FW]P', n):  # 備註已寫搭配哪款，拿掉原本籠統的「可與○○成套」
+        ov = re.sub(r'，?可與[^，。]{1,8}成套', '', ov or '').strip('，')
+    return n + ('。' + ov if ov and ov not in n else '')
 
 # ---- 對照表 ----
 DROP = {  # 原表 Concept → (分頁, 系列, Drop)
@@ -181,7 +189,7 @@ def main():
         no[sheet] += 1
         it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{launch.year}/{launch.month}/{launch.day} 上市｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
-              'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': ov, 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
+              'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': with_twnote(sku, ov), 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
               'launch': f'{launch.year}/{launch.month}/{launch.day}', 'price': SRP.get(sku, 0), 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)

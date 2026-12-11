@@ -33,7 +33,9 @@
   - 重建資料順序：build_data → apply_deck → percolor → build_rp（只產 data.js／imgs.js／pc.js／rp.js）。
 - **index.html 直接改**，不要再跑 `tools/adapt_from_dstc.py`（已加保護，要 --force 才會跑）：12/08 之後 Grok 與 Claude 都直接改過 index.html，重產會蓋掉。
 - 台灣建議售價（2026-12-11）：Drive「PXG FW27 images」的 `…_TW_SRP NTD.xlsx` CI 欄「SRP NT$」，存成 `tools/srp_ntd.json`，build_data 讀進 price。368 款色都有價。PLFPW9527 遮陽帽兩色不同價（中灰 4,700／黑 3,800），照原表。
-- 12/11 同步 DSTC：資料待更新說明拿掉（網頁與 Excel 總表 G 欄）、沒有實體圖寫「沒有實體圖」、頁首按鈕改「本次下單-季節商品資訊／系列樹狀圖」、config.js 加 DEADLINE（有填才顯示交單截止標籤）。沒做的：銷售數據相關（過往參考、熱賣排序、銷售佔比）、原廠變更（PXG 沒資料）、下單教學影片（DSTC 的影片是 DESCENTE 畫面）。
+- 商品說明（ov）最前面加台灣端備註（SRP 訂單本 S 欄，`tools/srp_ntd.json` 的 twnote；只寫在一個顏色的同款共用，樣品號換成款號＋品名），157 款色。
+- 下單教學影片（guide/）：沿用 DSTC 影片，只把開頭 1.0–3.9 秒的標題卡換成「PXG FW27 經銷預訂單 下單教學」（guide/cover.jpg 同時當影片封面）；其餘畫面與旁白不變。
+- 12/11 同步 DSTC：資料待更新說明拿掉（網頁與 Excel 總表 G 欄）、沒有實體圖寫「沒有實體圖」、頁首按鈕改「本次下單-季節商品資訊／系列樹狀圖」、config.js 加 DEADLINE（有填才顯示交單截止標籤）。沒做的：銷售數據相關（過往參考、熱賣排序、銷售佔比）、原廠變更（PXG 沒資料）。手機版頁首按鈕改成可左右滑（DSTC 同樣會超出畫面，未改）。
 - `series/l1、l2、l5、l6、l7.jpg`：原廠 GTM 簡報「FW2027 MONTHLY PRODUCT STRATEGY」的 Pinnacle 形象穿搭娃娃圖（PDF 內嵌原檔＋透明遮罩合成白底，不放大），對應 FALL0＝Drop 1、FALL1＝Drop 2／3、FALL2＝Drop 5、WINTER1＝Drop 6、WINTER2＝Drop 7。`series/ykk.jpg`：YKK AiryString® 無壓條拉鍊說明。原本的 z1–z5（展示間手機翻拍）已移除，手機翻拍只取文字，不當圖用（Marc 12/08）。
 - 款式圖解析度：原廠表內嵌圖本身就小，96 款（209 款色）單色裁切後高度不到 250px，清單在 `tools/match/lowres_images.tsv`，要原廠提供高解析 2D 圖才能換。簡報裡的 FRANCHISE／喀什米爾款式圖跟訂單表款式、配色不一樣，不能拿來替換。
 

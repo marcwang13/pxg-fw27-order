@@ -79,6 +79,7 @@
 #overlay.zbig .zm-img img{padding:4px}
 @media (max-width:640px){#overlay.zbig .zm{width:100vw!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;border-radius:0}}
 #dnote:empty{display:none}
+@media (max-width:760px){.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.views::-webkit-scrollbar{display:none}.views button{flex:none!important}}
 .brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 </style>
 <title>PXG FW27 經銷訂貨</title>
@@ -655,6 +656,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <button id="v-admin" aria-pressed="false" hidden>訂單彙整</button>
       <button id="v-story" type="button">本次下單-季節商品資訊</button>
       <button id="v-tree" type="button">本次下單-系列樹狀圖</button>
+      <button id="v-guide" type="button">▶ 下單教學</button>
     </nav>
   </div>
 </header>
@@ -804,7 +806,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261211a"></script>
+<script src="data.js?v=20261211b"></script>
 <script src="imgs.js?v=20261208d"></script>
 <script src="pc.js?v=20261208d"></script>
 <script src="rp.js?v=20261211a"></script>
@@ -1486,6 +1488,8 @@ function storyHTML(){
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.PXG_STORY&&window.PXG_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
 $('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261209b','_blank'));
+$('#v-guide').addEventListener('click',()=>{ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單教學" style="max-width:1100px;width:96vw"><div class="phead"><h2>下單教學影片</h2><button class="btn sm x" data-close>關閉</button></div><video src="guide/order_tutorial.mp4?v=20261211" poster="guide/cover.jpg?v=20261211" controls autoplay playsinline preload="metadata" style="width:100%;border-radius:10px;background:#000;display:block"></video><p style="margin:10px 0 0;font-size:13px;opacity:.75">約 3 分 46 秒，有旁白，建議開聲音。操作畫面用 DESCENTE 示範，PXG 的下單方式完全一樣。</p></div></div>`; });
+document.addEventListener('click',e=>{ if(e.target.closest('#overlay [data-close]')||e.target.classList.contains('scrim')){ const v=document.querySelector('#overlay video'); if(v) v.pause(); } },true);
 
 // my orders
 let mineUnsub=null, mineDocs=[];
