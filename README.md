@@ -27,7 +27,10 @@
 ## 圖片
 - 款式圖：原廠表內嵌 2D 圖（同列多張時取最後一張，前面是原表殘留的錯置圖），`big/<md5前12>.jpg`（長邊 ≤1400），縮圖在 `imgs.js`。
 - 多色並排圖：`pc.js`（`window.PXG_PC`）裁成單色，339 款色。`tools/percolor.py` 自動切＋配色，人工修正在 `tools/pc_override.json`（2026-12-08 目視全檢）。
-- 實體圖：還沒有（Marc 之後給連結）。`rp.js` 目前是空的，結構同 DSTC（`PXG_RP`／`PXG_RPI`／`PXG_RPB`…）。
+- 實體圖（2026-12-11）：來源 Drive「PXG FW27 images / PXG Sample Photos」（Greta 上傳的韓國展示會樣品照）。檔名＝原廠訂單本 T 欄 Sample number，對照存在 `tools/rp_src.json`；圖檔 `big/rp_<樣品號>[_n].jpg`（長邊 1600px）；`python3 -I tools/build_rp.py` 產生 `rp.js`（結構同 DSTC）。
+  - 338 款色有自己的實拍（每個樣品號依檔名排序：第一張正面、第二張背面；配件寫實體照 1／2）；27 款色借同款別色（PXG_RPB）；3 款色沒有圖（PLWPF9633-01／-21、PLWPM8803-21）。
+  - 目視存疑 7 款（照片顏色和色號對不上）寫在 `build_rp.py` 的 NOTE，網站顯示黃字「不一定正確」。266-2.jpg 檔名少一碼，是 2667（PLWPM4129-41）的背面；4308（暖手套）訂單本沒有，未使用。
+  - 重建順序：build_data → apply_deck → percolor → build_rp → adapt_from_dstc。
 - `series/l1、l2、l5、l6、l7.jpg`：原廠 GTM 簡報「FW2027 MONTHLY PRODUCT STRATEGY」的 Pinnacle 形象穿搭娃娃圖（PDF 內嵌原檔＋透明遮罩合成白底，不放大），對應 FALL0＝Drop 1、FALL1＝Drop 2／3、FALL2＝Drop 5、WINTER1＝Drop 6、WINTER2＝Drop 7。`series/ykk.jpg`：YKK AiryString® 無壓條拉鍊說明。原本的 z1–z5（展示間手機翻拍）已移除，手機翻拍只取文字，不當圖用（Marc 12/08）。
 - 款式圖解析度：原廠表內嵌圖本身就小，96 款（209 款色）單色裁切後高度不到 250px，清單在 `tools/match/lowres_images.tsv`，要原廠提供高解析 2D 圖才能換。簡報裡的 FRANCHISE／喀什米爾款式圖跟訂單表款式、配色不一樣，不能拿來替換。
 
