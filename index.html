@@ -79,6 +79,10 @@
 #overlay.zbig .zm-img img{padding:4px}
 @media (max-width:640px){#overlay.zbig .zm{width:100vw!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;border-radius:0}}
 #dnote:empty{display:none}
+.noB{display:inline-block;min-width:44px;padding:3px 8px;background:#3d3d3d;color:#fff;font:700 14px/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:center;letter-spacing:.03em;border-radius:3px;vertical-align:middle}
+.nos{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 6px}
+.item .t1 .noB{margin-right:8px}
+.item.row .cn .noB{margin-right:8px;font-size:13px;min-width:40px}
 @media (max-width:760px){.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.views::-webkit-scrollbar{display:none}.views button{flex:none!important}}
 .brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 </style>
@@ -709,8 +713,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <div class="lv lv-sr"><span class="lv-l">系列</span><div class="tabs" id="tabs" role="toolbar" aria-label="系列"></div></div>
       <div id="subtabs" hidden></div>
       <div class="row2">
-        <input class="search" id="q" type="search" placeholder="搜尋品名、款號、色碼、顏色">
+        <input class="search" id="q" type="search" placeholder="搜尋品名、款號、序號、色碼、顏色">
         <label class="toggle"><input type="checkbox" id="only"> 只看已下單</label>
+        <label class="toggle"><input type="checkbox" id="byno"> 依序號排序</label>
       </div>
       <div class="crumb"><span id="crumbTx"></span><button type="button" id="crumbX" hidden>清除篩選</button></div>
       </div>
@@ -806,7 +811,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261211b"></script>
+<script src="data.js?v=20261214a"></script>
 <script src="imgs.js?v=20261208d"></script>
 <script src="pc.js?v=20261208d"></script>
 <script src="rp.js?v=20261211a"></script>
@@ -920,6 +925,8 @@ $('#cgs').addEventListener('click',e=>{ const b=e.target.closest('[data-cg]'); i
 $('#gens').addEventListener('click',e=>{ const b=e.target.closest('[data-gn]'); if(!b||b.disabled) return; const v=b.dataset.gn; S.gens.clear(); if(v) S.gens.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
 let qT=null; $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>{ S.q=e.target.value.trim().toLowerCase(); renderList(); },150); });
 $('#only').addEventListener('change',e=>{ S.only=e.target.checked; renderList(); toListTop(); });
+try{ S.byno=localStorage.getItem('pxg-byno')==='1'; }catch(_){ S.byno=false; } $('#byno').checked=!!S.byno;
+$('#byno').addEventListener('change',e=>{ S.byno=e.target.checked; try{ localStorage.setItem('pxg-byno',S.byno?'1':'0'); }catch(_){} renderList(); toListTop(); });
 
 // ---------- product list ----------
 function picHTML(it){
@@ -1035,7 +1042,7 @@ function itemHTML(it){
   return `<article class="item ${tq?'has':''}" data-id="${esc(it.id)}" data-unit="${esc(it.style)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
-      <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
+      ${it.no?`<div class="nos" title="原廠訂單本序號"><span class="noB">${esc(it.no)}</span></div>`:''}<div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.key?'<span class="tag eb">形象穿搭</span>':''}</div>
       <div class="code">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${whenOf(it)?' ／ '+esc(whenOf(it)):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
@@ -1057,7 +1064,7 @@ function rowHTML(it){
   return `<article class="item row ${tq?'has':''}" data-id="${esc(it.id)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
-      <div class="cn">${esc(it.color)}</div>
+      <div class="cn">${it.no?`<span class="noB" title="原廠訂單本序號">${esc(it.no)}</span>`:''}${esc(it.color)}</div>
       <div class="meta"><span class="tag c">${esc(it.cc||'')}</span></div>
       <div class="code">${esc(it.sku||'')}</div>
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
@@ -1074,6 +1081,7 @@ function groupHTML(its){
   return `<div class="sgrp" data-unit="${esc(it.style)}">
     <div class="sg-h" data-id="${esc(it.id)}">
       ${grpPriceBlk(its)}
+      ${its.some(x=>x.no)?`<div class="nos" title="原廠訂單本序號">${its.map(x=>`<span class="noB">${esc(x.no||'')}</span>`).join('')}</div>`:''}
       <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.key?'<span class="tag eb">形象穿搭</span>':''}</div>
       <div class="code">${esc(it.style||'')}${whenOf(it)?' ／ '+esc(whenOf(it)):''}</div>
@@ -1094,7 +1102,7 @@ function filtered(){
     else if(i.sheet!==S.sheet) return false;
     if(S.cgs.size && !S.cgs.has(cgOf(i))) return false;
     if(S.gens.size && !S.gens.has(i.gen)) return false;
-    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
+    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.no?'#'+i.no:''].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
     return true;
   });
 }
@@ -1184,7 +1192,7 @@ function renderList(){
   const arr=filtered();
   if(!arr.length){ $('#list').innerHTML=`<div class="empty">${S.only?'還沒有下單的商品。在各分頁的尺寸格輸入數量即可。':'沒有符合條件的商品。'}</div>`; return; }
   const groups=[]; let key=null;
-  const ord=it=>(S.only?TAB_ORDER.indexOf(it.sheet)*10:0)+CG_ORDER.indexOf(cgOf(it)); arr.sort((a,b)=>ord(a)-ord(b)||(S.hot?refScore(b)-refScore(a):0));
+  const ord=it=>(S.only?TAB_ORDER.indexOf(it.sheet)*10:0)+CG_ORDER.indexOf(cgOf(it)); arr.sort((a,b)=>ord(a)-ord(b)||(S.byno?(parseInt(a.no)||1e9)-(parseInt(b.no)||1e9):0)||(S.hot?refScore(b)-refScore(a):0));
   for(const it of arr){ const k=(S.only?it.sheet+' · ':'')+cgOf(it); if(k!==key){ groups.push({k,sheet:it.sheet,items:[]}); key=k; } groups[groups.length-1].items.push(it); }
   $('#list').innerHTML = seriesIntro() + groups.map(g=>{ const themes=[...new Set(g.items.map(i=>i.theme).filter(t=>t&&t!=='CORE'))]; return `<section class="group"><div class="ghead"><h2>${esc(g.k)}</h2><span>${g.items.length} 款色${themes.length?' ・ '+esc(themes.join('、')):''}</span></div><div class="list">${unitsOf(g.items).map(unitHTML).join('')}</div></section>`; }).join('');
 }
@@ -1729,7 +1737,7 @@ async function prefetchXlImgs(its,onProg){ const jobs=[]; for(const it of its) f
 const xlProg=p=>document.querySelectorAll('#x-export:disabled,#b-xls:disabled,#b-submit:disabled').forEach(b=>{ b.textContent='產生中… '+p+'%'; });
 const imgDims=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r([im.naturalWidth,im.naturalHeight]); im.onerror=()=>r([1,1]); im.src=src; });
 const colL=n=>{ let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
-const FIXED=['KEY','No.','款式圖','實體圖','主題','上市日期','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','Icon','布料','系列／尺寸','商品概述','商品細節','材質與科技','備註','建議售價(NT$)'];
+const FIXED=['KEY','序號','款式圖','實體圖','主題','上市日期','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','Icon','布料','系列／尺寸','商品概述','商品細節','材質與科技','備註','建議售價(NT$)'];
 async function buildBook(qty, meta){
   const EJ=await loadExcelJS();
   const wb=new EJ.Workbook(); wb.creator='PXG FW27'; wb.created=new Date();
@@ -1751,7 +1759,7 @@ async function buildBook(qty, meta){
     ws.getCell('B1').value=`PXG FW27 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
     ws.getCell('B2').value='黃色格填訂購數量，灰色為無此尺寸。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
-    const widths={'KEY':10,'No.':5,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'上市日期':11,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10};
+    const widths={'KEY':10,'序號':7,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'上市日期':11,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10};
     head.forEach((h,k)=>{ ws.getColumn(k+1).width = widths[h] || (k+1===cTot?9:k+1===cAmt?13:6.5); });
     ws.getColumn(1).hidden=true; ws.getColumn(cGrp).hidden=true; ws.getColumn(cSer).hidden=true; ws.getColumn(cSzN).hidden=true;
     const hGrp=hr.getCell(cGrp), hSer=hr.getCell(cSer), hSz=hr.getCell(cSzN);
@@ -2303,7 +2311,7 @@ async function importBook(file){
     rowsOf('總表').forEach(row=>{ (row||[]).forEach((v,col)=>{ const k=txt(v); if(L[k]){ for(let j=col+1;j<=col+4;j++){ const x=row[j]; if(x!=null&&String(x).trim()){ dealer[L[k]]=String(x).trim(); break; } } } }); }); }
   const byEnColor={}, bySku={};
   ITEMS.forEach(i=>{ byEnColor[norm(i.en)+'|'+norm(i.color)]=i; if(i.sku&&!/待確認/.test(i.sku)) bySku[i.sku.toUpperCase()]=i; });
-  const SKIP=/MSRP|NT\$|韓幣|₩|價|訂購|零售|下單|售價|金額|合計|品名|顏色|款號|色碼|色號|月份|主題|Drop|上市日期|品類|大類|性別|Icon|布料|尺寸|系列|商品|材質|備註|上市|ETA|圖|No\.|PAR|KEY/i;
+  const SKIP=/MSRP|NT\$|韓幣|₩|價|訂購|零售|下單|售價|金額|合計|品名|顏色|款號|色碼|色號|月份|主題|Drop|上市日期|品類|大類|性別|Icon|布料|尺寸|系列|商品|材質|備註|上市|ETA|圖|No\.|序號|PAR|KEY/i;
   let branches=null;
   if(wb.Sheets['分店配貨']){ const rows=rowsOf('分店配貨'); let h=-1,hdr=[]; for(let r=0;r<Math.min(rows.length,12);r++){ const t=(rows[r]||[]).map(txt); if(t.includes('KEY')&&t.includes('尺寸')){ h=r; hdr=t; break; } }
     if(h>=0){ const iK=hdr.indexOf('KEY'), iZ=hdr.indexOf('尺寸'), iT=hdr.indexOf('合計'), iE=hdr.indexOf('英文品名'), iC=hdr.indexOf('顏色'); const names=hdr.slice(iZ+1,iT>iZ?iT:undefined).filter(Boolean);

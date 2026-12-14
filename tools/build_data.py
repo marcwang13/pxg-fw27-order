@@ -6,7 +6,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 SRC = R + 'sources/PXG_FW27_order_list.xlsx'
 _SRP = json.load(open(R + 'tools/srp_ntd.json', encoding='utf-8'))
 SRP = _SRP['price']  # 台灣建議售價（SRP NT$ 版訂單本）
-TWN = _SRP.get('twnote', {})  # 台灣端備註 → 放進商品說明（ov）最前面
+TWN = _SRP.get('twnote', {})
+_RPS = json.load(open(R + 'tools/rp_src.json', encoding='utf-8'))['s2sku']
+NO = {sk: k for k, v in _RPS.items() for sk in v}  # 序號＝原廠訂單本（ORDER BOOK）上的樣品號，同 T 欄 Sample number  # 台灣端備註 → 放進商品說明（ov）最前面
 def with_twnote(sku, ov):
     n = TWN.get(sku, '')
     if not n: return ov
@@ -187,9 +189,10 @@ def main():
                 THUMB[h] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
         else: issues.append(f'沒有款式圖：{sku}')
         no[sheet] += 1
-        it = {'id': sku, 'sheet': sheet, 'no': str(no[sheet]), 'mon': drop, 'theme': '', 'series': f'{launch.year}/{launch.month}/{launch.day} 上市｜{theme}', 'drop': drop,
+        it = {'id': sku, 'sheet': sheet, 'mon': drop, 'theme': '', 'series': f'{launch.year}/{launch.month}/{launch.day} 上市｜{theme}', 'drop': drop,
               'cat': cat, 'gen': gen, 'style': v('V'), 'zh': zh, 'en': enRaw, 'color': f'{color}（{color_en}）' if color != color_en else color_en, 'cc': cc, 'sku': sku,
-              'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': with_twnote(sku, ov), 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
+              'fab': fab, 'tech': comp if comp != 'None' else '', 'ov': with_twnote(sku, ov),
+            'no': NO.get(sku, ''), 'dt': '\n'.join(dt), 'icon': icon, 'seg': seg_zh,
               'launch': f'{launch.year}/{launch.month}/{launch.day}', 'price': SRP.get(sku, 0), 'sizes': sizes, 'doll': h, 'part': part, 'run': run, 'div': div}
         if key: it['key'] = 1
         seen[sku] = it; items.append(it)
@@ -203,7 +206,6 @@ def main():
     for i in items: first.setdefault((i['sheet'], i['style']), order[i['id']])
     items.sort(key=lambda i: (SH.index(i['sheet']), cgo(i), gno[i['gen']], first[(i['sheet'], i['style'])], order[i['id']]))
     cnt = collections.Counter()
-    for i in items: cnt[i['sheet']] += 1; i['no'] = str(cnt[i['sheet']])
     with open(R + 'data.js', 'w') as f:
         f.write('/* PXG FW27 經銷訂貨商品資料：tools/build_data.py 由原廠 Partner order management list 產生。一筆＝一個款色。price＝台灣建議售價（tools/srp_ntd.json）。 */\n')
         f.write('window.SDR_ITEMS=' + json.dumps(items, ensure_ascii=False) + ';\n')
